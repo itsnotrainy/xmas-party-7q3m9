@@ -320,8 +320,31 @@ body .stage.cover{background:#087653;border-radius:20px;grid-template-rows:auto 
 .remaining{font-variant-numeric:tabular-nums;font-weight:800}
 .player header .missionKey{padding:6px 9px;font-size:13px;white-space:nowrap}
 @media(max-width:400px){.player header:has(.missionKey){padding:9px 8px}.player header:has(.missionKey) strong{font-size:14px}.player header:has(.missionKey) .awayLink{font-size:13px;padding-inline:6px}}
+.guideSteps{display:grid;gap:.6em;text-align:left;min-width:0}
+.guideSteps section{background:#fff3d8;color:#153452;border-radius:.8em;padding:.78em 1em;display:flex;gap:.8em;align-items:flex-start}
+.guideSteps section>span{display:grid;place-items:center;flex:none;background:#f5c54d;color:#153452;font:bold italic 1em Georgia;width:2em;height:2em;border-radius:50%}
+.guideSteps section:nth-child(2)>span{background:#186a4b;color:#fff5df}
+.guideSteps section:last-child>span{background:#b43832;color:#fff5df}
+.guideSteps strong{font-size:1.17em;display:block;line-height:1.35}
+.guideSteps section p{margin:.23em 0 0;font-size:1em;line-height:1.45;font-weight:500;color:#173759}
+body .stage.show.guideBoard{display:grid;grid-template-columns:31% minmax(0,1fr);grid-template-rows:1fr;align-items:center;gap:3%;container-type:size}
+.guideBoard .guideSteps{font-size:clamp(12px,min(2.04cqw,4.45cqh),40px)}
+.guideBoard .bookTitle{display:grid;justify-items:center;gap:3cqh}
+.stage.guideBoard .bookTitle h1{font-size:min(4.9cqw,9cqh);line-height:1.19;text-wrap:balance}
+.guideBoard .bookTitle .sceneArt{width:100%;height:auto}
+.guideBoard .bookTitle b{display:block;background:#ffcf56;color:#153452;padding:.36em .95em;border-radius:30px;font-size:min(2.5cqw,5cqh);transform:rotate(-4deg)}
+body .bar button#guideToggle{color:#153452;background:#f7c64d;border-radius:20px;padding:.4em .9em;white-space:nowrap}
+body .bar button#guideToggle.active{background:#143864;color:#fff5e6}
+#how{width:min(94vw,440px);padding:18px;background:#153759;color:#fff5df;max-height:90dvh}
+#how h2{text-align:center;font-size:21px}
+#how .guideSteps{font-size:14px}
+#how .hintLine{color:#ffda78;font-size:15px;line-height:1.45;text-align:center;margin:12px 0}
+#how button{width:100%;margin-top:12px;background:#ffcf56;color:#153452}
+.player .phone .stack .howLine{display:flex;align-items:center;justify-content:space-between;gap:6px;overflow-wrap:anywhere}
+.player button.howBtn{flex:none;font-size:14px;color:#165342;background:#fef5e1;border:1px solid #237259;border-radius:20px;min-height:33px;padding:5px 12px}
+@media(max-width:650px){body .stage.show.guideBoard{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:2%;overflow:auto}.guideBoard .bookTitle{display:flex;justify-content:center;align-items:center}.guideBoard .bookTitle svg{display:none}.guideBoard .guideSteps{font-size:13px}}
 </style>
-<body><dialog id="secretBox"></dialog><div id="toast" hidden></div><div id="offline">正在连接现场…</div><div id="app"></div><template id="tree"><svg viewBox="0 0 620 350" role="img" aria-label="戴着耳机的圣诞树在黑胶唱片上跳舞" xmlns="http://www.w3.org/2000/svg">
+<body><dialog id="how"></dialog><dialog id="secretBox"></dialog><div id="toast" hidden></div><div id="offline">正在连接现场…</div><div id="app"></div><template id="tree"><svg viewBox="0 0 620 350" role="img" aria-label="戴着耳机的圣诞树在黑胶唱片上跳舞" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <path id="spark" d="M0-22Q3-4 17 0Q3 3 0 22Q-3 4-17 0Q-3-3 0-22Z"/>
 <path id="star" d="M0-25 7-8 26-7 12 6 16 25 0 14-17 24-13 5-26-8-7-9Z"/>
@@ -672,7 +695,48 @@ function secretView(){
 }
 function reportSecret(done){send('reportSecret',{done,text:$('#myText').value.trim(),until:s.missions.until})}
 
-function phone(){if(p===1)return secretPhone();if(p===5)return dictPhone();let h='',done=me in r.a;
+function guide(){
+ const extra=p===5&&r.dict?.extra
+ const song=['先听歌','戴好耳机，听到熟悉的旋律就准备抢答。','点「抢答！」','每轮只能抢一次。看大屏顺序，轮到你再说歌名。','等主持人判定','主持人确认答案并记录得分，切到下一轮后再抢。']
+ const steps=[null,
+ ['查微信','菠萝吹雪会提前私发任务。读完先保密，别让别人猜到。','悄悄完成','截止前点「我完成了」。可填写任务，也可以留到现场口头揭晓。','等揭晓','到点锁定记录。主持人统一揭晓后，分享你是怎么完成的。'],
+ song,
+ ['看身份','等主持人发牌，在手机上翻开卡片。记住身份后收起，别给别人看。','寻找线索','全场只有一名杀手，其余都是平民。听负责人说明行动和获胜条件。','集体指认','听主持人口令，现场说出你怀疑的人，再一起核对身份。'],
+ ['展示礼物','每人带一份好礼物和一份坏礼物。看清礼物，也记住主人昵称。','投两票','好礼和坏礼各选一位主人，不能投自己。点「确认投票」，截止前可改。','交换礼物','揭晓两项得票结果后，等主持人随机配对。按手机提示把礼物交给对方。'],
+ [extra?'并列组加赛':'两两配对',extra?'并列第一的组再写 3 词。第一对写 2 词，第二对写 1 词。':'16 人分 4 组，每组 2 对。每对一人念、一人写，各写 5 词。',
+ '同时听写','限时 3 分钟，用纸笔或平板写。只读词，可重读一次。禁止比划、提示、偷看和询问。',
+ '到点停笔',extra?'每词 1 分，错、漏、多字或违规均为 0 分。裁判核对加赛得分，分高者胜。':'每词 1 分，错、漏、多字或违规均为 0 分。两对合计满分 10 分，最高分并列可加赛。'],
+ ['看队伍','手机显示红队或绿队。按队站成一排，各队轮流传词。','看口型传词','第一位看题，其余人戴好耳机。依次只靠口型传给下一位，不能比划或写字。','最后一人报答案','最后一位说出猜到的词。答对一题，主持人给本队加 1 分。比较两队总分。'],
+ song,
+ ['准备听歌','Will 演唱《All I Want for Christmas Is You》。','点爱心','想喝彩时点手机上的爱心，可以连续点。','看大屏','手机显示你的喝彩次数，大屏汇总全场的爱心。'],
+ ['核对分数','手机显示个人总分，大屏按个人得分从高到低排列。','有疑问就举手','如有漏记，告诉主持人具体环节，现场核对并调整。','公布结果','最高分获得派对之星。同分时，大屏会标出并列。']
+ ][p]
+ return [0,2,4].map((k,i)=>'<section><span>0'+(i+1)+'</span><div><strong>'+steps[k]+'</strong><p>'+steps[k+1]+'</p></div></section>').join('')
+}
+
+function myHint(){
+ if(p===5){
+ const d=r.dict,i=d?.slots.indexOf(me)??-1
+ if(!d?.slots.length)return '先准备纸笔或平板，等裁判公布分组。'
+ if(i<0||!d.active.includes(i>>2))return '本轮观赛，请保持安静，别提示答案。'
+ return i%2?'你是听写员，在纸上或平板上写，时间到立即停笔。':'你是念词员，发令后按手机词卡顺序念，语速适中。'
+ }
+ return [null,'其他游戏中也能点顶部「隐藏任务」登记。',me in r.a?'你已抢答，等主持人叫到你的顺序。':'听出歌名后再点抢答。','身份只在你的手机上查看。',r.gifts?'查看手机显示的收礼人，找到对方交换。':'投的是礼物主人的昵称。','',me%2?'你在绿队，按手机名单找队友。':'你在红队，按手机名单找队友。',me in r.a?'你已抢答，请等待叫号。':'这是第二场，听出歌名后再抢答。','爱心可以连点，给 Will 喝彩。','你的个人总分是 '+(s.points[me]||0)+' 分。'][p]
+}
+function drawGuide(){
+ const box=$('#how')
+ if(!p||s.away||me<0){box.close();return}
+ const html='<h2>'+names[p]+'</h2><div class="hintLine">'+myHint()+'</div><div class="guideSteps">'+guide()+'</div>'+btn('知道了',"document.getElementById(&quot;how&quot;).close()",'dark')
+ if(box.innerHTML!==html)box.innerHTML=html
+}
+function readGuide(){$('#how').dataset.phase=r.dict?.phase||'';drawGuide();$('#how').showModal()}
+
+function phone(){
+ const content=gamePhone()
+ if(!p)return content
+ return content.replace(/(<div class="stack(?: dictPhone)?">)(<(b|h2)>.*?<\/\3>)/,'$1<div class="howLine">$2'+btn('玩法说明','readGuide()','howBtn')+'</div>')
+}
+function gamePhone(){if(p===1)return secretPhone();if(p===5)return dictPhone();let h='',done=me in r.a;
 if(!p)h='<div class="ticket home"><div class="mini">'+wrap(A(100,58,windowArt(me),1.14),200,116) +'</div><b>'+who(me)+'，圣诞快乐！</b>圣诞公寓 · '+aptNo(me)+' 室<br>已签到 · '+n+' 人在场</div>';
 if(p===3)h=r.cards?.[me]?'<div class="ticket '+(p===3?'mystery':'sealed')+'">'+(openCard?'<h2>'+e(r.cards[me])+'</h2>':'<div class="mini">'+picture(p,false)+'</div>')+btn(openCard?'收起卡片':'翻开我的卡片','flip()','dark')+'</div>':'等待主持人发牌';
 if(p===2||p===7)h=done?'抢答顺序 · 第 '+r.position+' 位':r.closed?'本轮结束':btn('抢答！','submit()','red giant');
@@ -700,7 +764,7 @@ function presence(leave){
  if(!stream?.connected)return offline('正在重新连接现场…')
  send(leave?'away':'resume')
 }
-function render(){init();document.body.className='player';const html='<header><strong>第三届金狗拜大会</strong>'+(me>=0&&!s.away?(s.missions?.until&&p!==1?btn(s.missions.shown?'看揭晓':'隐藏任务','mySecret()','yellow missionKey'):'')+btn('暂时离开','presence(true)','awayLink'):'')+'</header><main>'+player()+'</main>';
+function render(){const last=p;init();if($('#how').open){if(p!==last||s.away||r.dict?.phase==='live'&&$('#how').dataset.phase!=='live')$('#how').close();else drawGuide()}document.body.className='player';const html='<header><strong>第三届金狗拜大会</strong>'+(me>=0&&!s.away?(s.missions?.until&&p!==1?btn(s.missions.shown?'看揭晓':'隐藏任务','mySecret()','yellow missionKey'):'')+btn('暂时离开','presence(true)','awayLink'):'')+'</header><main>'+player()+'</main>';
 const keyView=[mode,p,r.round,me,s.epoch,s.away].join(':');
 if(prev!==keyView){
  const rail=$('.rail'),offset=rail?.scrollLeft||0;

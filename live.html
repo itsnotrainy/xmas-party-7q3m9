@@ -238,6 +238,9 @@ header .status{display:flex;align-items:center;gap:12px;justify-self:end}.status
 .screen .s0 .frame .qr{width:min(31vh,26vw)}
 @media(max-aspect-ratio:1/1){.screen .s0 .frame:has(.scanbox){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.screen .s0 .frame .qr{width:min(23vh,44vw)}}
 @media(prefers-reduced-motion:reduce){.dj *{animation:none!important}}
+.player header:has(.awayLink){justify-content:space-between;gap:4px;padding:10px 16px}.awayLink{background:transparent;color:#285744;font-size:14px;font-weight:600;border:1px solid #9ab4a6;border-radius:22px;padding:9px 13px;min-height:42px}
+.awayCard{gap:16px;padding:22px}.awayCard p{color:#496053;line-height:1.75;font-size:15px}.awayCard .yellow{min-height:48px}
+@media(max-width:355px){.player header strong{font-size:15px}.player .awayLink{padding-inline:8px}}
 </style>
 <body><div id="toast" hidden></div><div id="offline">正在连接现场…</div><div id="app"></div><template id="tree"><svg viewBox="0 0 620 350" role="img" aria-label="戴着耳机的圣诞树在黑胶唱片上跳舞" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -379,7 +382,7 @@ function send(cmd,params={}){
  stream.publish('party/v1/'+master+'/in',buf,{qos:cmd==='ping'?0:1})
 }
 function apply(v){
- if(s?.epoch!==v.epoch||s?.me!==v.me)openCard=false
+ if(s?.epoch!==v.epoch||s?.me!==v.me||v.away||s?.away)openCard=false
  delta=v.now-Date.now();s=v;me=v.me;render();$('#offline').hidden=true
 }
 function connect(){
@@ -422,7 +425,7 @@ function nextRound(){if(!count()||confirm('开启新一轮将清除本轮提交�
 function flip(){openCard=!openCard;if(p===3&&openCard&&!r.a[me])send('play');render()}
 function submit(){send('play',p===4?{good:+$('#good').value,bad:+$('#bad').value}:p===5?{answer:$('#answer').value}:{})}
 function clearDemo(){if(confirm('开始全新活动？当前成员、分数和记录将清除，所有人需要重新扫码。'))send('reset')}
-function player(){if(me>=0)return phone();return '<div class="panel stack"><div class="miniScene" style="background:#087653">'+picture(0)+'</div><h2>第三届金狗拜大会</h2>'+(p===0?'<input id="nick" autocomplete="off" maxlength="12" placeholder="输入你的昵称">'+btn('加入派对','join()','yellow'):'<p>活动已开始，请联系主持人暂时切回签到。</p>')+'</div>'}
+function player(){if(me>=0&&s.away)return '<section class="panel stack awayCard"><div class="miniScene" style="background:#087653">'+picture(0)+'</div><h2>已暂时离开</h2><b>'+who(me)+' · '+(s.points[me]||0)+' 分</b><p>身份和积分已保留。可以关闭页面，稍后用同一部手机的微信重新扫码。</p>'+btn('返回活动','presence(false)','yellow')+'</section>';if(me>=0)return phone();return '<div class="panel stack"><div class="miniScene" style="background:#087653">'+picture(0)+'</div><h2>第三届金狗拜大会</h2>'+(p===0?'<input id="nick" autocomplete="off" maxlength="12" placeholder="输入你的昵称">'+btn('加入派对','join()','yellow'):'<p>活动已开始，请联系主持人暂时切回签到。</p>')+'</div>'}
 const ids=()=>s.people.map((_,i)=>i),who=i=>e(s.people[i]),count=()=>Object.keys(r.a).length,faces=a=>'<div class="faces">'+a.map(i=>'<span class="face">'+who(i)+'</span>').join('')+'</div>',options=(a,sel)=>a.map(i=>'<option value="'+i+'" '+(i==sel?'selected':'')+'>'+who(i)+'</option>').join('');
 function left(){return r.end?Math.max(0,Math.ceil((r.end-Date.now()-delta)/1000)):r.time}
 function tick(){if(!r)return;if(r.end&&!left()){delete r.end;r.time=0;render();return}for(let el of document.querySelectorAll('.clock')){let v=String(Math.floor(left()/60)).padStart(2,'0')+':'+String(left()%60).padStart(2,'0');if(el.textContent!==v){el.textContent=v;el.classList.toggle('urgent',left()<=10);if(left()<=10)fx(el,[{transform:'scale(1.18)'},{transform:'none'}])}}}
@@ -523,8 +526,12 @@ function patch(a,b){
  if(a.tagName==='SELECT'&&a.hasAttribute('aria-label'))a.selectedIndex=b.selectedIndex
 }
 document.addEventListener('keydown',ev=>{if(ev.isComposing||ev.key!=='Enter')return;if(ev.target.id==='nick')join();if(ev.target.id==='answer')submit()});
-function render(){init();document.body.className='player';const html='<header><strong>第三届金狗拜大会</strong></header><main>'+player()+'</main>';
-const keyView=[mode,p,r.round,me,s.epoch].join(':');
+function presence(leave){
+ if(!stream?.connected)return offline('正在重新连接现场…')
+ send(leave?'away':'resume')
+}
+function render(){init();document.body.className='player';const html='<header><strong>第三届金狗拜大会</strong>'+(me>=0&&!s.away?btn('暂时离开','presence(true)','awayLink'):'')+'</header><main>'+player()+'</main>';
+const keyView=[mode,p,r.round,me,s.epoch,s.away].join(':');
 if(prev!==keyView){
  const rail=$('.rail'),offset=rail?.scrollLeft||0;
  $('#app').innerHTML=html;

@@ -735,7 +735,7 @@ function nextRound(){if(!count()||confirm('开启新一轮将清除本轮提交�
 function flip(){openCard=!openCard;if(p===3&&openCard&&!r.a[me])send('play');render()}
 function submit(){send('play',p===4?{numbered:true,reason:choice.reason.trim(),good:+$('#good').value,bad:+$('#bad').value}:p===5?{answer:$('#answer').value}:{})}
 function clearDemo(){if(confirm('开始全新活动？当前成员、分数和记录将清除，所有人需要重新扫码。'))send('reset')}
-function player(){if(me>=0&&s.away)return '<section class="panel stack awayCard"><div class="miniScene" style="background:#123867">'+picture(0)+'</div><h2>已暂时离开</h2><b>'+who(me)+' · '+(s.points[me]||0)+' 分</b><p>身份和积分已保留。可以关闭页面，稍后用同一部手机的微信重新扫码。</p>'+btn('返回活动','presence(false)','yellow')+'</section>';if(me>=0)return phone();return '<section class="welcome"><div class="dateLine">12.25 ✷ SHANGHAI <span>'+(p?'进行中 · '+names[p]:'圣诞派对')+'</span></div><h1>第三届金狗拜大会</h1>'+picture(0)+'<div class="pass"><label for="nick">今晚怎么称呼你？</label><input id="nick" autocomplete="off" maxlength="12" enterkeyhint="done" placeholder="输入昵称">'+btn('加入派对','join()','yellow')+'<small>'+(p?'签到后直接进入当前环节':'签到后，圣诞公寓会为你亮一扇窗')+'</small></div></section>'}
+function player(){if(me>=0&&s.away)return '<section class="panel stack awayCard"><div class="miniScene" style="background:#123867">'+picture(0)+'</div><h2>已暂时离开</h2><b>'+who(me)+ ' · 已签到</b><p>身份和积分已保留。可以关闭页面，稍后用同一部手机的微信重新扫码。</p>'+btn('返回活动','presence(false)','yellow')+'</section>';if(me>=0)return phone();return '<section class="welcome"><div class="dateLine">12.25 ✷ SHANGHAI <span>'+(p?'进行中 · '+names[p]:'圣诞派对')+'</span></div><h1>第三届金狗拜大会</h1>'+picture(0)+'<div class="pass"><label for="nick">今晚怎么称呼你？</label><input id="nick" autocomplete="off" maxlength="12" enterkeyhint="done" placeholder="输入昵称">'+btn('加入派对','join()','yellow')+'<small>'+(p?'签到后直接进入当前环节':'签到后，圣诞公寓会为你亮一扇窗')+'</small></div></section>'}
 const ids=()=>s.people.map((_,i)=>i),who=i=>e(s.people[i]),count=()=>Object.keys(r.a).length,faces=a=>'<div class="faces">'+a.map(i=>'<span class="face">'+who(i)+'</span>').join('')+'</div>',options=(a,sel)=>a.map(i=>'<option value="'+i+'" '+(i==sel?'selected':'')+'>'+who(i)+'</option>').join('');
 function left(){return r.end?Math.max(0,Math.ceil((r.end-Date.now()-delta)/1000)):r.time}
 function tick(){if(!r)return;if(r.end&&!left()){if(p===5&&r.dict){r.dict.phase='judge';delete r.dict.card}delete r.end;r.time=0;render();return}for(let el of document.querySelectorAll('.clock')){let v=String(Math.floor(left()/60)).padStart(2,'0')+':'+String(left()%60).padStart(2,'0');if(el.textContent!==v){el.textContent=v;el.classList.toggle('urgent',left()<=10);if(left()<=10)fx(el,[{transform:'scale(1.18)'},{transform:'none'}])}}}
@@ -809,8 +809,8 @@ function picture(i,live=true){
  if(i===3)v=A(261,176,tape(0,0,gold,berry),1,-19,'bob')+A(500,173,tape(0,0,snow,pine),1,19,'bob beat1')+A(380,146,B(-73,-107,146,214,snow,9)+ging(-61,-94,122,188,berry,'#fff6e24a')+C(0,0,51,navy)+T(0,27,'?',82,gold),1,0,'turn')+buddy(7,95,187,1.27,-12)+buddy(3,669,187,1.29,12)
  if(i===4)v=A(162,176,present(pine,snow),1.15,-8,'bob')+A(598,181,present(blue,gold),1.17,8,'bob beat1')+A(380,182,present(gold,navy,true),1.64)+A(380,125,star,1.06,6,'surprise')
  if(i===5)v=A(367,167,B(-158,-115,316,231,'#ca4537',7)+B(-150,-122,303,224,snow,5)+many(10,j=>line('M'+(-118+26*j)+' -130v22',berry,8))+T(0,-69,'CHRISTMAS QUIZ',21,pine)+many(4,j=>line('M-119 '+(-23+j*32)+'h236','#c5c8b0',2))+A(-2,0,line('M-110-30q16-32 16-8t16 0 24 1 26-3 25 3 28-1 24-5 24 4',blue,4),1,0,'writing')+A(66,36,C(0,0,32,berry)+line('M-16 0L-3 13 17-14',snow,6),1,0,'stamp'),1,-5)+A(497,139,B(-15,-91,30,166,gold,2)+B(-15,-103,30,23,pink,4)+P('M-15 75L0 103 15 75Z',bread)+C(0,101,4,ink),1,33,'pencil')+buddy(1,103,199,1.6)+buddy(2,640,197,1.55,9)
- if(i===6&&s.groups)v=many(s.groupPoints.length,j=>A(380+((j%4)-(Math.min(4,s.groupPoints.length-4*Math.floor(j/4))-1)/2)*182,(Math.floor(j/4)+.5)*330/Math.ceil(s.groupPoints.length/4),B(-82,-111,164,222,snow,14)+B(-76,-105,152,210,[pine,berry,blue,navy][j%4],12)+T(0,-47,groupTitle(j),30,snow)+T(0,66,live?r.team[j]||0:0,94,snow),Math.min(1,1.35/Math.ceil(s.groupPoints.length/4)),j%2?3:-3))
- else if(i===6)v=many(2,j=>A(j?551:209,165,B(-125,-105,250,210,snow,14)+B(-114,-94,228,188,j?pine:berry,9)+T(0,-45,j?'绿队':'红队',30)+T(0,68,live?r.team[j]:0,116),1,j?5:-5))+A(380,157,P('M19-101L-63 17H-10L-19 102 62-24H11Z',gold),1,0,'flash')+T(380,169,'VS',32,navy)
+ if(i===6&&s.groups)v=many(s.groupPoints.length,j=>A(380+((j%4)-(Math.min(4,s.groupPoints.length-4*Math.floor(j/4))-1)/2)*182,(Math.floor(j/4)+.5)*330/Math.ceil(s.groupPoints.length/4),B(-82,-111,164,222,snow,14)+B(-76,-105,152,210,[pine,berry,blue,navy][j%4],12)+T(0,-47,groupTitle(j),30,snow)+T(0,66,s.groups.filter(g=>g===j).length+'人',55,snow),Math.min(1,1.35/Math.ceil(s.groupPoints.length/4)),j%2?3:-3))
+ else if(i===6)v=many(2,j=>A(j?551:209,165,B(-125,-105,250,210,snow,14)+B(-114,-94,228,188,j?pine:berry,9)+T(0,-45,j?'绿队':'红队',30)+T(0,68,'?',92),1,j?5:-5))+A(380,157,P('M19-101L-63 17H-10L-19 102 62-24H11Z',gold),1,0,'flash')+T(380,169,'VS',32,navy)
  if(i===7)v=music(90)+A(380,160,B(-180,-104,360,208,gold,15)+B(-160,-82,320,125,snow,7)+many(3,j=>B(-159,-71+j*32,318,17,[red,blue,pine][j]))+B(-117,-52,234,68,navy,35)+many(2,j=>A(j?75:-75,-18,C(0,0,25,snow)+many(6,k=>A(0,0,B(-4,-20,8,11,ink,2),1,k*60)),1,0,'reel'))+B(-35,-32,70,28,bread,4)+P('M-115 104L-88 60H88L115 104Z',berry)+T(0,91,'SIDE B',24),1,-6,'bob')+buddy(6,129,208,1.25)+buddy(2,647,209,1.28)
  if(i===8)v= A(380,153,B(-9,35,18,88,gold)+B(-72,113,144,13,gold,6)+line('M-75-25V-5A75 75 0 0 0 75-5V-25',gold,13)+B(-52,-122,104,169,snow,52)+many(4,j=>line('M-39 '+(-77+j*16)+'h23M16 '+(-77+j*16)+'h23',navy,8))+A(0,8,face,1.35),1,-4,'rock')+buddy(2,173,187,1.79,-8)+buddy(0,579,189,1.86,7)+many(6,j=>A(86+j*115,221-j%2*65,heart.replace(red,pink),1.2,8,'floatUp beat'+j%3))
  if(i===9)v= A(380,124,line('M-71-41H-126Q-134 38-54 30M71-41H126Q134 38 54 30',gold,20)+B(-14,41,28,97,gold)+B(-74,119,148,26,gold,8)+P('M-91-84H91Q82 72 0 72Q-79 72-91-84Z',gold)+A(0,-10,face,2.1)+line('M-75-59Q-73-19-58 3',snow,9),1,2,'bob')+buddy(0,143,182,2.1,-5)+buddy(3,614,178,2.03,5)
@@ -910,7 +910,7 @@ function reportSecret(done){send('reportSecret',{done,text:$('#myText').value.tr
 
 function guide(){
  const extra=p===5&&r.dict?.extra
- const song=['先听歌','戴好耳机，听到熟悉的旋律就准备抢答。','点「抢答！」','主持人开放后每首只能抢一次。看到自己的昵称时说出歌名。','等主持人判定','答对加 1 分，答错由下一位作答。下一首需等主持人再次开放。']
+ const song=['先听歌','戴好耳机，听到熟悉的旋律就准备抢答。','点「抢答！」','主持人开放后每首只能抢一次。看到自己的昵称时说出歌名。','等主持人判定','答对后揭晓，答错由下一位作答。下一首需等主持人再次开放。']
  const steps=[null,
  ['查微信','菠萝吹雪会提前私发任务。读完先保密，别让别人猜到。','悄悄完成','截止前点「我完成了」。可填写任务，也可以留到现场口头揭晓。','等揭晓','到点锁定记录。主持人统一揭晓后，分享你是怎么完成的。'],
  song,
@@ -919,7 +919,7 @@ function guide(){
  [extra?'并列组加赛':'两两配对',extra?'并列第一的组再写 3 词。第一对写 2 词，第二对写 1 词。':'16 人分 4 组，每组 2 对。每对一人念、一人写，各写 5 词。',
  '同时听写','限时 3 分钟，用纸笔或平板写。只读词，可重读一次。禁止比划、提示、偷看和询问。',
  '到点停笔',extra?'每词 1 分，错、漏、多字或违规均为 0 分。裁判核对加赛得分，分高者胜。':'每词 1 分，错、漏、多字或违规均为 0 分。两对合计满分 10 分，最高分并列可加赛。'],
- ['看队伍','按照手机上的分组站成一排，各队轮流传词。','看口型传词','第一位看题，其余人戴好耳机。依次只靠口型传给下一位，不能比划或写字。','最后一人报答案','最后一位说出猜到的词。答对一题，主持人给本队加 1 分。比较各组总分。'],
+ ['看队伍','按照手机上的分组站成一排，各队轮流传词。','看口型传词','第一位看题，其余人戴好耳机。依次只靠口型传给下一位，不能比划或写字。','最后一人报答案','最后一位说出猜到的词。主持人公布原词，下一组接力。'],
  song,
  ['准备听歌','Will 演唱《All I Want for Christmas Is You》。','点爱心','想喝彩时点手机上的爱心，可以连续点。','看大屏','手机显示你的喝彩次数，大屏汇总全场的爱心。'],
  ['核对分数','手机显示个人总分，大屏按个人得分从高到低排列。','有疑问就举手','如有漏记，告诉主持人具体环节，现场核对并调整。','公布结果','同分并列。颁奖后可在手机查看完整个人排名，长按保存成绩卡。']
@@ -934,7 +934,7 @@ function myHint(){
  if(i<0||!d.active.includes(i>>2))return '本轮观赛，请保持安静，别提示答案。'
  return i%2?'你是听写员，在纸上或平板上写，时间到立即停笔。':'你是念词员，发令后按手机词卡顺序念，语速适中。'
  }
- return [null,'其他游戏中也能点顶部「隐藏任务」登记。',me in r.a?'你已抢答，等主持人叫到你的顺序。':'听出歌名后再点抢答。','身份只在你的手机上查看。',r.gifts?'查看手机显示的收礼人，找到对方交换。':'按礼物编号投票，请避开自己的礼物。','',s.groups?'按全场分组，和队友站成一排。':me%2?'你在绿队，按手机名单找队友。':'你在红队，按手机名单找队友。',me in r.a?'你已抢答，请等待叫号。':'这是第二场，听出歌名后再抢答。','爱心可以连点，给 Will 喝彩。','你的个人总分是 '+(s.points[me]||0)+' 分。'][p]
+ return [null,'其他游戏中也能点顶部「隐藏任务」登记。',me in r.a?'你已抢答，等主持人叫到你的顺序。':'听出歌名后再点抢答。','身份只在你的手机上查看。',r.gifts?'查看手机显示的收礼人，找到对方交换。':'按礼物编号投票，请避开自己的礼物。','',s.groups?'按本轮分组，和队友站成一排。':'等待主持人分组。',me in r.a?'你已抢答，请等待叫号。':'这是第二场，听出歌名后再抢答。','爱心可以连点，给 Will 喝彩。','你的个人总分是 '+(s.points[me]||0)+' 分。'][p]
 }
 function drawGuide(){
  const box=$('#how')
@@ -1004,11 +1004,11 @@ async function saveMoment(){
  dialog.showModal()
 }
 function phone(){
- if(p===9)return moment()
+ if(p===9)return '<div class="phone"><div class="stack"><h2>圣诞快乐，'+who(me)+'！</h2>'+miniShow()+'请看现场大屏</div></div>'
 
  if((!p||p===10)&&s.groups){
  const g=s.groups[me],active=Number.isInteger(g)
- return '<section class="personal ticket home"><div class="ticketLine">我的签到卡 <span>✓ 已签到</span></div><div class="mini">'+wrap(A(100,58,windowArt(me,true),1.13),200,116)+'</div><h2>'+who(me)+'</h2><div class="teamSeal" style="background:'+tint(me)+'">'+house(me)+'</div><small>圣诞公寓 · '+aptNo(me)+' 室</small><div class="tear">'+(active?'<strong>我的队友</strong>'+(ids().some(i=>i!==me&&s.groups[i]===g)?faces(ids().filter(i=>i!==me&&s.groups[i]===g)):'<p>本组只有你一人</p>'):'本轮候补 · 等待主持人安排')+'</div></section>'
+ return '<section class="personal ticket home"><div class="ticketLine">'+(p===10&&s.target?names[s.target]+' · 分组':'我的签到卡')+' <span>✓ 已签到</span></div><div class="mini">'+wrap(A(100,58,windowArt(me,true),1.13),200,116)+'</div><h2>'+who(me)+'</h2><div class="teamSeal" style="background:'+tint(me)+'">'+house(me)+'</div><small>圣诞公寓 · '+aptNo(me)+' 室</small><div class="tear">'+(active?'<strong>我的队友</strong>'+(ids().some(i=>i!==me&&s.groups[i]===g)?faces(ids().filter(i=>i!==me&&s.groups[i]===g)):'<p>本组只有你一人</p>'):'本轮候补 · 等待主持人安排')+'</div></section>'
  }
 
  if(p===10){
@@ -1017,7 +1017,7 @@ function phone(){
  }
 
  const content=gamePhone()
- const note=s.groups?.[me]===null?'<div class="myHouse">已签到 · 本轮候补</div>':s.groups?'<details class="myHouse"><summary>'+groupTitle(s.groups[me])+'　·　全组 '+s.groupPoints[s.groups[me]]+' 分</summary>'+faces(ids().filter(i=>s.groups[i]===s.groups[me]))+'</details>':''
+ const note=s.groups?.[me]===null?'<div class="myHouse">已签到 · 本轮候补</div>':s.groups?'<details class="myHouse"><summary>'+groupTitle(s.groups[me])+' · 查看队友</summary>'+faces(ids().filter(i=>s.groups[i]===s.groups[me]))+'</details>':''
 
  if(!p)return note+content
  return (p===5&&r.dict?.phase==='live'?'':note)+content.replace(/(<div class="stack(?: dictPhone)?">)(<(b|h2)>.*?<\/\3>)/,'$1<div class="howLine">$2'+btn('玩法说明','readGuide()','howBtn')+'</div>')
@@ -1028,10 +1028,10 @@ if(p===3)h=r.playing===false?'本轮观赛 · 请保持身份和暗号保密':r.
 if(p===2||p===7)h=sing()
 if(p===4)h=voting()
 if(p===5)h=r.closed?'已收卷':('<input id="answer" maxlength="50" placeholder="写下听到的内容" value="'+e(r.a[me])+'">'+btn(done?'已提交 · 更新答案':'交卷','submit()','yellow'));
-if(p===6)h=s.groups?.[me]===null?'本轮观赛':s.groups?'<div class="ticket"><div class="mini">'+picture(6)+'</div><h2>'+groupTitle(s.groups[me])+'</h2>'+faces(ids().filter(i=>s.groups[i]===s.groups[me]))+'</div>':'<div class="ticket"><div class="mini">'+picture(6)+'</div><h2>你在'+(me%2?'绿':'红')+'队</h2>'+faces(ids().filter(i=>i%2===me%2))+'</div>';
+if(p===6)h=s.groups?.[me]===null?'本轮观赛':s.groups?'<div class="ticket"><div class="mini">'+picture(6)+'</div><h2>'+groupTitle(s.groups[me])+'</h2>'+faces(ids().filter(i=>s.groups[i]===s.groups[me]))+'</div>':'等待主持人分组';
 if(p===8)h=miniShow()+btn('♥ '+(r.a[me]||0),'submit()','red giant')+'点击为 '+e(s.presenter||'歌手')+' 喝彩';
 if(p===9)h='<div class="ticket"><div class="mini">'+picture(9)+'</div>我的总分<div class="giant">'+(s.points[me]||0)+'</div>分</div>';
-return '<div class="phone"><div class="stack"><b>'+who(me)+' · '+(s.points[me]||0)+' 分</b><div><span class="chip">'+nos[p]+' · '+(s.presenter||'圣诞派对')+'</span>'+ (p>0&&p<8&&!r.closed&&(![2,7].includes(p)||r.buzz)&&p!==3?' <span class="clock"></span>':'')+'</div><h2>'+names[p]+'</h2><p>'+(p?tips[p]:'你的窗户已点亮，等待主持人开场')+'</p>'+(p&&p!==4&&p!==8&&!h.includes('class="ticket')?miniShow():'')+h+'</div></div>'}
+return '<div class="phone"><div class="stack"><b>'+who(me)+ ' · 已签到</b><div><span class="chip">'+nos[p]+' · '+(s.presenter||'圣诞派对')+'</span>'+ (p>0&&p<8&&!r.closed&&(![2,7].includes(p)||r.buzz)&&p!==3?' <span class="clock"></span>':'')+'</div><h2>'+names[p]+'</h2><p>'+(p?tips[p]:'你的窗户已点亮，等待主持人开场')+'</p>'+(p&&p!==4&&p!==8&&!h.includes('class="ticket')?miniShow():'')+h+'</div></div>'}
 let prev='';
 function patch(a,b){
  if(a.isEqualNode(b))return;

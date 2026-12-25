@@ -630,7 +630,7 @@ function picture(i,live=true){
  if(i===3)v=A(261,176,tape(0,0,gold,berry),1,-19,'bob')+A(500,173,tape(0,0,snow,pine),1,19,'bob beat1')+A(380,146,B(-73,-107,146,214,snow,9)+ging(-61,-94,122,188,berry,'#fff6e24a')+C(0,0,51,navy)+T(0,27,'?',82,gold),1,0,'turn')+buddy(7,95,187,1.27,-12)+buddy(3,669,187,1.29,12)
  if(i===4)v=A(162,176,present(pine,snow),1.15,-8,'bob')+A(598,181,present(blue,gold),1.17,8,'bob beat1')+A(380,182,present(gold,navy,true),1.64)+A(380,125,star,1.06,6,'surprise')
  if(i===5)v=A(367,167,B(-158,-115,316,231,'#ca4537',7)+B(-150,-122,303,224,snow,5)+many(10,j=>line('M'+(-118+26*j)+' -130v22',berry,8))+T(0,-69,'CHRISTMAS QUIZ',21,pine)+many(4,j=>line('M-119 '+(-23+j*32)+'h236','#c5c8b0',2))+A(-2,0,line('M-110-30q16-32 16-8t16 0 24 1 26-3 25 3 28-1 24-5 24 4',blue,4),1,0,'writing')+A(66,36,C(0,0,32,berry)+line('M-16 0L-3 13 17-14',snow,6),1,0,'stamp'),1,-5)+A(497,139,B(-15,-91,30,166,gold,2)+B(-15,-103,30,23,pink,4)+P('M-15 75L0 103 15 75Z',bread)+C(0,101,4,ink),1,33,'pencil')+buddy(1,103,199,1.6)+buddy(2,640,197,1.55,9)
- if(i===6&&s.groups)v=many(4,j=>A(107+182*j,165,B(-82,-111,164,222,snow,14)+B(-76,-105,152,210,[pine,berry,blue,navy][j],12)+T(0,-47,teamNames[j],30,snow)+T(0,66,live?r.team[j]||0:0,94,snow),1,j%2?3:-3))
+ if(i===6&&s.groups)v=many(s.groupPoints.length,j=>A(380+((j%4)-(Math.min(4,s.groupPoints.length-4*Math.floor(j/4))-1)/2)*182,(Math.floor(j/4)+.5)*330/Math.ceil(s.groupPoints.length/4),B(-82,-111,164,222,snow,14)+B(-76,-105,152,210,[pine,berry,blue,navy][j%4],12)+T(0,-47,groupTitle(j),30,snow)+T(0,66,live?r.team[j]||0:0,94,snow),Math.min(1,1.35/Math.ceil(s.groupPoints.length/4)),j%2?3:-3))
  else if(i===6)v=many(2,j=>A(j?551:209,165,B(-125,-105,250,210,snow,14)+B(-114,-94,228,188,j?pine:berry,9)+T(0,-45,j?'绿队':'红队',30)+T(0,68,live?r.team[j]:0,116),1,j?5:-5))+A(380,157,P('M19-101L-63 17H-10L-19 102 62-24H11Z',gold),1,0,'flash')+T(380,169,'VS',32,navy)
  if(i===7)v=music(90)+A(380,160,B(-180,-104,360,208,gold,15)+B(-160,-82,320,125,snow,7)+many(3,j=>B(-159,-71+j*32,318,17,[red,blue,pine][j]))+B(-117,-52,234,68,navy,35)+many(2,j=>A(j?75:-75,-18,C(0,0,25,snow)+many(6,k=>A(0,0,B(-4,-20,8,11,ink,2),1,k*60)),1,0,'reel'))+B(-35,-32,70,28,bread,4)+P('M-115 104L-88 60H88L115 104Z',berry)+T(0,91,'SIDE B',24),1,-6,'bob')+buddy(6,129,208,1.25)+buddy(2,647,209,1.28)
  if(i===8)v= A(380,153,B(-9,35,18,88,gold)+B(-72,113,144,13,gold,6)+line('M-75-25V-5A75 75 0 0 0 75-5V-25',gold,13)+B(-52,-122,104,169,snow,52)+many(4,j=>line('M-39 '+(-77+j*16)+'h23M16 '+(-77+j*16)+'h23',navy,8))+A(0,8,face,1.35),1,-4,'rock')+buddy(2,173,187,1.79,-8)+buddy(0,579,189,1.86,7)+many(6,j=>A(86+j*115,221-j%2*65,heart.replace(red,pink),1.2,8,'floatUp beat'+j%3))
@@ -667,6 +667,8 @@ function feedback(){
  if(old.open!==cur.open)fx($('.ticket'),[{transform:'perspective(540px) rotateY(82deg)'},{transform:'none'}],400);
 }
 const teamNames=['松树组','苹果组','雪人组','星星组']
+names[10]='随机分组';nos[10]='✦'
+function groupTitle(i){return teamNames[i]||['铃铛组','姜饼组','雪橇组','驯鹿组'][i-4]||'第'+(i+1)+'组'}
 function rankings(d){
  return '<div class="rankings">'+d.rank.map(({place,g,scores})=>'<div><b>'+place+'　'+teamNames[g]+'</b><strong>'+scores[0]+' 分'+(scores.length>1?' · 加赛 '+scores.slice(1).join(' / '):'')+'</strong></div>').join('')+'</div>'
 }
@@ -761,8 +763,13 @@ function drawGuide(){
 function readGuide(){$('#how').dataset.phase=r.dict?.phase||'';drawGuide();$('#how').showModal()}
 
 function phone(){
+ if(p===10){
+ const g=s.groups?.[me],inGroup=Number.isInteger(g)
+ return '<div class="phone"><div class="stack"><b>'+who(me)+' · 已签到</b><div class="mini">'+wrap(A(100,58,friend(inGroup?[0,1,3,6][g%4]:0),1.7),200,116)+'</div><h2>'+(inGroup?groupTitle(g):s.groups?'本轮候补':'随机分组')+'</h2>'+(inGroup?'<p>找到你的队友，一起准备下一环节</p>'+faces(ids().filter(j=>s.groups[j]===g)):'<p>'+(s.groups?'你已签到，本轮暂未入组':'等待主持人公布分组')+'</p>')+'</div></div>'
+ }
+
  const content=gamePhone()
- const note=s.groups?'<details class="myHouse"><summary>'+teamNames[s.groups[me]]+'　·　全组 '+s.groupPoints[s.groups[me]]+' 分</summary>'+faces(ids().filter(i=>s.groups[i]===s.groups[me]))+'</details>':''
+ const note=s.groups?.[me]===null?'<div class="myHouse">已签到 · 本轮候补</div>':s.groups?'<details class="myHouse"><summary>'+groupTitle(s.groups[me])+'　·　全组 '+s.groupPoints[s.groups[me]]+' 分</summary>'+faces(ids().filter(i=>s.groups[i]===s.groups[me]))+'</details>':''
 
  if(!p)return note+content
  return note+content.replace(/(<div class="stack(?: dictPhone)?">)(<(b|h2)>.*?<\/\3>)/,'$1<div class="howLine">$2'+btn('玩法说明','readGuide()','howBtn')+'</div>')
@@ -773,7 +780,7 @@ if(p===3)h=r.playing===false?'本轮观赛 · 请保持身份和暗号保密':r.
 if(p===2||p===7)h=done?'抢答顺序 · 第 '+r.position+' 位':r.closed?'本轮结束':btn('抢答！','submit()','red giant');
 if(p===4){let a=ids().filter(i=>i!==me);h=n<2?'等待其他玩家加入':r.closed?'投票结束':('<label>好礼物来自<select id="good">'+options(a,r.a[me])+'</select></label><label>坏礼物来自<select id="bad">'+options(a,r.b[me])+'</select></label>'+btn(done?'已投票 · 修改选择':'确认投票','submit()','yellow'));if(r.closed)h='<b>最佳好礼 · '+e(r.ranks[0])+'</b><b>最佳坏礼 · '+e(r.ranks[1])+'</b>';if(r.gifts)h+='<div class="ticket">把礼物交给<h2>'+who(r.gifts[me])+'</h2></div>'}
 if(p===5)h=r.closed?'已收卷':('<input id="answer" maxlength="50" placeholder="写下听到的内容" value="'+e(r.a[me])+'">'+btn(done?'已提交 · 更新答案':'交卷','submit()','yellow'));
-if(p===6)h=s.groups?'<div class="ticket"><div class="mini">'+picture(6)+'</div><h2>'+teamNames[s.groups[me]]+'</h2>'+faces(ids().filter(i=>s.groups[i]===s.groups[me]))+'<span class="clock"></span></div>':'<div class="ticket"><div class="mini">'+picture(6)+'</div><h2>你在'+(me%2?'绿':'红')+'队</h2>'+faces(ids().filter(i=>i%2===me%2))+'<span class="clock"></span></div>';
+if(p===6)h=s.groups?.[me]===null?'本轮观赛':s.groups?'<div class="ticket"><div class="mini">'+picture(6)+'</div><h2>'+groupTitle(s.groups[me])+'</h2>'+faces(ids().filter(i=>s.groups[i]===s.groups[me]))+'<span class="clock"></span></div>':'<div class="ticket"><div class="mini">'+picture(6)+'</div><h2>你在'+(me%2?'绿':'红')+'队</h2>'+faces(ids().filter(i=>i%2===me%2))+'<span class="clock"></span></div>';
 if(p===8)h=btn('♥ '+(r.a[me]||0),'submit()','red giant')+'点击为 '+e(s.presenter||'歌手')+' 喝彩';
 if(p===9)h='<div class="ticket"><div class="mini">'+picture(9)+'</div>我的总分<div class="giant">'+(s.points[me]||0)+'</div>分</div>';
 return '<div class="phone"><div class="stack"><b>'+who(me)+' · '+(s.points[me]||0)+' 分</b><div><span class="chip">'+nos[p]+' · '+(s.presenter||'圣诞派对')+'</span>'+ (p>0&&p<8?' <span class="clock"></span>':'')+'</div><h2>'+names[p]+'</h2><p>'+(p?tips[p]:'你的窗户已点亮，等待主持人开场')+'</p>'+(p&&!h.includes('class="ticket')?miniShow():'')+h+'</div></div>'}

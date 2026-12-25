@@ -541,6 +541,9 @@ body.player[data-art="yes"]:not(.entry) #app main{order:1;flex:none;margin-top:0
 .player #app .phone .allRanks[open] div span{overflow-wrap:anywhere;text-align:left}
 body.player #app .phone .stack .ticket .face{line-height:1.35}
 body.player #app .phone .stack .howLine>.howBtn{min-height:40px}
+</style><style>
+#whyVote{width:100%;min-width:0;font-size:16px;box-sizing:border-box}
+@media(max-height:740px){body.player #app .phone .stack:has(#whyVote){gap:5px}body.player #app .phone .stack:has(#whyVote)>p{display:none}}
 </style><script>
 document.addEventListener('click',ev=>{const group=document.querySelector('details.myHouse[open]');if(group&&!group.contains(ev.target))group.open=false},true)
 function fitKeyboard(){const field=document.querySelector('#nick:focus');if(!field)return;document.body.classList.add('typing');document.body.style.setProperty('--keyboard',(window.visualViewport?.height||innerHeight)+'px');requestAnimationFrame(()=>field.closest('.pass').scrollIntoView({block:'center'}))}
@@ -730,7 +733,7 @@ function award(i,x){send('award',{i,x})}
 function exchange(){send('exchange')}
 function nextRound(){if(!count()||confirm('开启新一轮将清除本轮提交，保留分数。继续吗？'))send('next')}
 function flip(){openCard=!openCard;if(p===3&&openCard&&!r.a[me])send('play');render()}
-function submit(){send('play',p===4?{numbered:true,good:+$('#good').value,bad:+$('#bad').value}:p===5?{answer:$('#answer').value}:{})}
+function submit(){send('play',p===4?{numbered:true,reason:choice.reason.trim(),good:+$('#good').value,bad:+$('#bad').value}:p===5?{answer:$('#answer').value}:{})}
 function clearDemo(){if(confirm('开始全新活动？当前成员、分数和记录将清除，所有人需要重新扫码。'))send('reset')}
 function player(){if(me>=0&&s.away)return '<section class="panel stack awayCard"><div class="miniScene" style="background:#123867">'+picture(0)+'</div><h2>已暂时离开</h2><b>'+who(me)+' · '+(s.points[me]||0)+' 分</b><p>身份和积分已保留。可以关闭页面，稍后用同一部手机的微信重新扫码。</p>'+btn('返回活动','presence(false)','yellow')+'</section>';if(me>=0)return phone();return '<section class="welcome"><div class="dateLine">12.25 ✷ SHANGHAI <span>'+(p?'进行中 · '+names[p]:'圣诞派对')+'</span></div><h1>第三届金狗拜大会</h1>'+picture(0)+'<div class="pass"><label for="nick">今晚怎么称呼你？</label><input id="nick" autocomplete="off" maxlength="12" enterkeyhint="done" placeholder="输入昵称">'+btn('加入派对','join()','yellow')+'<small>'+(p?'签到后直接进入当前环节':'签到后，圣诞公寓会为你亮一扇窗')+'</small></div></section>'}
 const ids=()=>s.people.map((_,i)=>i),who=i=>e(s.people[i]),count=()=>Object.keys(r.a).length,faces=a=>'<div class="faces">'+a.map(i=>'<span class="face">'+who(i)+'</span>').join('')+'</div>',options=(a,sel)=>a.map(i=>'<option value="'+i+'" '+(i==sel?'selected':'')+'>'+who(i)+'</option>').join('');
@@ -946,11 +949,18 @@ function voting(){
  if(r.closed)return (r.unpaired?'<p>你在配对后入场，本轮暂未配对。</p>':'')+'<b>最佳好礼 · '+e(r.ranks[0])+'</b><b>最佳坏礼 · '+e(r.ranks[1])+'</b>'+(r.gifts?'<div class="ticket">把礼物交给<h2>'+who(r.gifts[me])+'</h2></div>':'')
  if(n<2)return '等待其他玩家加入'
  const key=me+'-'+r.round+'-'+s.epoch
- if(choice.key!==key)choice={key,good:String(r.a[me]??''),bad:String(r.b[me]??'')}
+ if(choice.key!==key)choice={key,reason:r.reason||'',good:String(r.a[me]??''),bad:String(r.b[me]??'')}
  const list=Array.from({length:18},(_,k)=>k+1)
  const field=(id,label)=>'<label>'+label+'<select id="'+id+'" onchange="choice[this.id]=this.value;render()"><option value="" '+(choice[id]===''?'selected':'')+'>请选择编号</option>'+list.map(i=>'<option value="'+i+'" '+(String(i)===choice[id]?'selected':'')+'>'+i+' 号</option>').join('')+'</select></label>'
- const valid=choice.good!==''&&choice.bad!=='',same=valid&&+choice.good===r.a[me]&&+choice.bad===r.b[me]
- return field('good','最佳好礼')+field('bad','最佳坏礼')+'<button class="yellow" '+(!valid||same?'disabled':'')+' onclick="voteNow()">'+(same?'已投票 · 可修改':me in r.a?'更新投票':'确认投票')+'</button>'
+ const valid=choice.good!==''&&choice.bad!=='',same=valid&&+choice.good===r.a[me]&&+choice.bad===r.b[me]&&choice.reason.trim()===(r.reason||'')
+ return field('good','最佳好礼')+field('bad','最佳坏礼')+'<input id="whyVote" maxlength="24" value="'+e(choice.reason)+'" placeholder="理由选填 · 编号和理由匿名上屏" aria-label="投票理由，选填，匿名上屏" oninput="editReason(this)"><button class="yellow" '+(!valid||same?'disabled':'')+' onclick="voteNow()">'+(same?'已投票 · 可修改':me in r.a?'更新投票':'确认投票')+'</button>'
+}
+function editReason(el){
+ choice.reason=el.value
+ const same=+choice.good===r.a[me]&&+choice.bad===r.b[me]&&choice.reason.trim()===(r.reason||'')
+ const button=el.nextElementSibling
+ button.disabled=!choice.good||!choice.bad||same
+ button.textContent=same?'已投票 · 可修改':me in r.a?'更新投票':'确认投票'
 }
 function voteNow(){
  if(choice.good===''||choice.bad==='')return

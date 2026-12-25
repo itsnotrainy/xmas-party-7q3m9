@@ -389,7 +389,165 @@ body .bar button#guideToggle.active{background:#143864;color:#fff5e6}
 .player .phone .ticket .faces .face,.personal .tear .face{background:#fffcf4;color:#123867}
 .player .phone .giant{min-height:68px}
 #souvenir[open]{animation:none;opacity:1;background:#fff4dc}
-</style>
+</style><style id="party-print">body,body header,body .host .console,body.player header{background:#ffe7d1;color:#10110d;--ink:#10110d;--y:#ffca31;--g:#006b46;--check:none}
+body header{border-color:#10110d}
+body .rail button.active,body .yellow,body .chip,body .bar button#guideToggle{background:#ffca31;color:#10110d;border-color:#10110d}
+body header button.active,body .console button:not(.minor,.yellow),body.player .ticket.home,body.player .words{background:#073e32;color:#fff6e5}
+body .stage.show:not(.home){background:#087953!important;color:#fff5dc;--edge:0px}
+body .stage.show:before,body .stage.show:after,.player header:after{display:none}
+body .stage.show:is(.s2,.s7,.podium){background:#064733!important}
+body.player,body.player main{background:#169568}
+body.player .phone,body.player .panel,body.player .stack>.chip,body .host .console{background:#ffe7d1;color:#10110d;border:1.5px solid #10110d}
+body.player .stack>.chip{background:#ffca31}
+body.player :is(select,input){background:#fff5e8;color:#10110d;border-color:#10110d}
+body.player .phone button:not(.minor,.yellow):enabled{background:#10110d;color:#fff4e7}
+body .stage.show:is(.s1,.s3,.s4,.s5,.s6,.s8,.s2,.s7,.spotlight){background:var(--bg)!important}
+body .stage.show:is(.s5,.s6,.spotlight[style*="ffe7d1"],.spotlight[style*="ffcd44"]):not(.guideBoard){color:#11150e}
+body .stage.show:is(.s5,.s6,.spotlight[style*="ffe7d1"],.spotlight[style*="ffcd44"]) :is(.spotValue,.spotNote,.clock,.headline h1,.headline p,.meta){color:#133829}
+body .stage.show.podium{background:#ac2c21!important}
+body .stage.show:is(.prize5,.prize6){background:#084935!important}
+body .stage.show.guideBoard{background:#074532!important}
+body .host .center .console,body.host .center .console{background:#ffe7d1;border:1.5px solid #10110d}
+body.host :is(.console,.bar) button:not(.minor,.yellow,#guideToggle){background:#10110d;color:#fff4e7}
+body.player .myHouse{background:#ffca31;color:#10110d}
+body.player{background:var(--wall,#158861)}
+body.player main{background:transparent}
+body.player .phone,body.player .panel{color:#10110d}
+body.host nav button:not(.active){background:transparent;color:#10110d}
+body button.dark,body nav button.active{background:#073e32;color:#fff5dd}
+body .show:is(.s5,.s6):not(.guideBoard) .meta>b:nth-child(2){color:#84321e}
+body .show:is(.s5,.s6) .clock.urgent{color:#ab2519;text-shadow:none}
+body .stage .strap,body .stage .prizeHead,body .stage .prizeRows,body .stage .spotValue,body .stage .spotValue .clock{line-height:1.38}
+body .stage .spotValue .clock{display:block}
+.player .finale .mini{height:clamp(72px,17dvh,160px);max-height:none!important}
+.player .finale .mini svg.sceneArt{width:100%;height:100%;max-height:100%}
+.player .finale .stack{grid-template-rows:none;grid-auto-rows:auto}
+.player .phone .stack>b{overflow-wrap:anywhere}
+@media(max-height:620px){
+body.player header:has(.awayLink){padding:5px 10px}
+body.player main{margin-top:0;padding:8px 10px}
+body.player .myHouse{padding:7px 4px;margin-bottom:6px}
+body.player .phone{padding:10px}
+body.player .phone .stack{gap:6px;grid-template-rows:none}
+body.player .phone .stack h2{font-size:19px}
+body.player .phone .stack .miniScene{height:74px}
+body.player .phone .stack .miniScene svg.sceneArt{max-height:70px}
+body.player .phone .ticket{padding:7px}
+body.player .phone .ticket .mini{height:46px}
+body.player .phone .faces{gap:4px}
+body.player .phone .face{padding:4px 7px;font-size:14px}
+}
+body.player .phone .stack>.mini{height:clamp(86px,19dvh,170px);width:100%;min-width:0;min-height:0}
+body.player .phone .stack>.mini>svg{width:100%;height:100%;display:block;max-height:100%}
+body.player .ticket.personal.home{background:#ffe7d1;color:#10110d;border:1.5px solid #10110d}
+body.player .ticket.personal.home small{color:#254334}
+body.player .ticket.personal.home .ticketLine span{color:#006343}
+body .stage.show.houseBoard .numbers b{line-height:1.25}
+body .stage.show.spotlight .spotValue .clock{line-height:1.25}
+body .stage.show.s4 .public{max-height:22vh}
+body.screen .show .headline p{font-size:clamp(18px,2.8vh,42px)}
+#attendance{padding:16px}
+#attendance article{max-height:min(52vh,calc(90dvh - 190px));gap:5px;margin:8px 0}
+#attendance label{padding:6px}
+@media(max-height:620px){
+body.player .ticket.personal.home{gap:8px;padding:14px}
+body.player .ticket.personal .tear{padding-top:8px}
+body.player .ticket.personal .mini{height:72px}
+}
+body .stage.show.houseBoard.raffle .numbers b{line-height:1.5}
+</style><style>body.player{--safe:max(12px,env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+body.player:not(.entry) #app{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body.player:not(.entry) #app>main{box-sizing:border-box;width:100%;min-width:0;max-width:480px;margin:auto;padding:clamp(10px,2dvh,22px) clamp(10px,4vw,20px) var(--safe)}
+body.player:not(.entry) #app>header{box-sizing:border-box;min-height:52px;gap:5px;padding:6px clamp(10px,4vw,20px);padding-top:max(6px,env(safe-area-inset-top))}
+body.player #app>header strong{font-size:clamp(15px,4.7vw,19px);white-space:nowrap;min-width:0}
+.player #app header :is(.awayLink,.missionKey){min-height:38px;padding:4px 10px;font-size:14px;white-space:nowrap}
+.player #app header:has(.missionKey) strong{font-size:clamp(12px,3.8vw,17px)}
+.player #app header:has(.missionKey) button{font-size:13px;padding-inline:6px}
+body.player #app .phone{padding:clamp(13px,2.5dvh,24px) clamp(13px,4vw,21px);border-radius:20px}
+body.player #app .phone .stack{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-rows:auto;gap:clamp(9px,1.65dvh,16px);min-height:0}
+.player #app .stack>*{min-width:0;overflow-wrap:anywhere}
+.player #app :is(button,summary,input,select){touch-action:manipulation}
+.player #app .phone :is(select,input){min-width:0;width:100%;font-size:16px;min-height:44px}
+.player #app .phone button{min-height:44px}
+body.player #app .phone .howLine b{font-size:clamp(14px,4vw,17px);text-align:left}
+body.player #app .howBtn{white-space:nowrap;flex-shrink:0;font-size:14px;padding:5px 11px}
+body.player #app .phone h2{font-size:clamp(20px,5.65vw,26px);line-height:1.28}
+body.player #app .phone p{font-size:15px;line-height:1.45}
+body.player #app .phone .stack .miniScene{height:clamp(86px,19dvh,182px);min-height:0;max-height:none;padding:8px}
+body.player #app .phone .stack .miniScene svg.sceneArt{width:100%;height:100%;max-height:100%;min-height:0}
+body.player #app .phone .stack:has(#good) .miniScene{height:12dvh}
+body.player #app .phone .stack>.mini{height:clamp(112px,24dvh,210px)}
+body.player #app .phone .stack>.mini svg{max-height:100%}
+body.player #app .ticket:not(.personal) .mini{height:clamp(70px,15dvh,145px);max-height:none}
+body.player #app .faces{justify-content:center;gap:6px}
+body.player #app .face{max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:14px;padding:5px 9px}
+body.player #app .myHouse{position:relative;z-index:3;padding:0;margin-bottom:12px;border-radius:15px}
+.player #app .myHouse summary,.player #app div.myHouse{box-sizing:border-box;min-height:44px;line-height:24px;padding:10px}
+.player #app .myHouse[open] .faces{position:absolute;left:0;right:0;top:calc(100% + 5px);background:#fff4de;border:1.5px solid #10110d;border-radius:14px;padding:13px;margin:0;box-shadow:0 6px 12px #10221624;overflow:auto;max-height:30dvh}
+.player #app .phone .allRanks[open]{max-height:min(24dvh,180px);overscroll-behavior:contain}
+.player #app .allRanks div>b{white-space:nowrap}
+.player #app .allRanks summary{position:sticky;top:0;background:#ffe7d1}
+body.player #app .phone .dictPhone .clock{font-size:clamp(32px,6dvh,54px);line-height:1.12}
+body.player #app .phone .dictPhone .words{font-size:clamp(17px,3.2dvh,25px)}
+body.player #app .phone .ticket .mini svg{max-width:100%;height:100%}
+body.player #app .phone .stack:has(.ticket) .miniScene{display:none}
+body.player #app .phone .stack>.giant{min-height:clamp(50px,8dvh,76px)}
+body.player #app .phone .stack .howLine{align-self:center}
+body.player #app .phone button.giant:enabled{background:#ffcb31;color:#161b13;border:2px solid #161b13;box-shadow:0 4px #161b13}
+body.player #app .phone button.giant:active{transform:translateY(3px);box-shadow:none}
+body.player #app .phone button.red.giant:enabled{background:#b52a1f;color:white}
+body.player #app .phone .stack .ticket.mystery h2{font-size:clamp(17px,4.8vw,21px)}
+body.player #app .phone .stack .ticket.mystery button{margin-top:6px}
+@media(max-height:740px){
+body.player #app .phone .stack:has(#good) .miniScene{display:none}
+body.player #app .phone .stack{gap:9px}
+body.player #app .phone .stack .miniScene{height:16dvh}
+body.player #app .phone .stack:has(.words){gap:6px}
+}
+@media(max-height:650px){
+body.player:not(.entry) #app>main{padding:7px 10px max(8px,env(safe-area-inset-bottom))}
+body.player #app .phone{padding:10px 12px}
+body.player #app .myHouse{margin-bottom:7px}
+body.player #app .phone .stack{gap:6px}
+body.player #app .phone .stack>.mini{height:clamp(72px,16dvh,104px)}
+body.player #app .phone .ticket:not(.personal) .mini{height:50px}
+body.player #app .phone .stack .miniScene{height:13dvh;padding:3px}
+body.player #app .phone h2{font-size:19px}
+body.player #app .phone p{font-size:14px}
+body.player #app .phone .stack .ticket{padding:7px}
+body.player #app .phone .stack .ticket .faces{gap:4px}
+body.player #app .phone .stack .ticket .face{padding:3px 7px}
+body.player #app .phone .stack.dictPhone{gap:4px}
+body.player #app .phone .stack.dictPhone .clock{font-size:27px}
+body.player #app .finale:has(.allRanks[open]) .mini{display:none}
+}
+@media(max-width:355px){
+body.player:not(.entry) #app>header:has(.missionKey){padding-inline:5px}
+.player #app header:has(.missionKey) button{font-size:12px;padding-inline:4px}
+}
+body.entry #app main{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+body.entry #app .pass{min-width:0}
+body.entry #app .pass #nick{min-width:0}
+body.entry.typing #app{min-height:var(--keyboard,100dvh)}
+.entry.typing #app .welcome{padding:4px 0;gap:8px}
+.entry.typing #app .welcome>:not(.pass){display:none}
+@media(min-height:610px) and (orientation:portrait){
+body.player[data-art="yes"]:not(.entry) #app{height:100vh;height:100dvh}
+body.player[data-art="yes"] #app>header{flex:none}
+body.player[data-art="yes"]:not(.entry) #app::after{content:"";display:block;flex:0 1 clamp(56px,10.8dvh,96px);margin:auto auto 0;width:94%;max-width:390px;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNTAgODYiPgo8ZGVmcz4KPGZpbHRlciBpZD0icCIgeD0iLTEwJSIgeT0iLTE1JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9Ii40NSIgbnVtT2N0YXZlcz0iMyIgcmVzdWx0PSJuIi8+PGZlRGlzcGxhY2VtZW50TWFwIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9Im4iIHNjYWxlPSIyLjEiIHhDaGFubmVsU2VsZWN0b3I9IlIiIHlDaGFubmVsU2VsZWN0b3I9IkciLz48L2ZpbHRlcj4KPHBhdGggaWQ9InNwYXJrIiBkPSJNMC05UTAtMSA3IDBRMCAxIDAgOVEtMSAxLTcgMFEtMS0xIDAtOSIgZmlsbD0iI2ZmZjNjOSIgc3Ryb2tlPSJub25lIi8+CjxnIGlkPSJleWVzIiBmaWxsPSIjMjgxZTE5IiBzdHJva2U9Im5vbmUiPjxlbGxpcHNlIGN4PSItNiIgcng9IjEuNyIgcnk9IjIuNiIvPjxlbGxpcHNlIGN4PSI2IiByeD0iMS44IiByeT0iMi42Ii8+PHBhdGggZD0iTS00IDRRMCAxMyA0IDRRMCA2LTQgNCIvPjxnIGZpbGw9IiNlZjgwNmIiPjxlbGxpcHNlIGN4PSItMTAiIGN5PSI0IiByeD0iMi43IiByeT0iMS42Ii8+PGVsbGlwc2UgY3g9IjEwIiBjeT0iNCIgcng9IjIuNyIgcnk9IjEuNiIvPjwvZz48L2c+CjxnIGlkPSJib3ciIGZpbGw9IiNlOTQyMmUiIHN0cm9rZT0iIzc0MjYxYyIgc3Ryb2tlLXdpZHRoPSIxLjMiPjxwYXRoIGQ9Ik0wIDBRLTI2LTIzLTIwIDFRLTI0IDEzIDAgMFEyMyAxMyAyMC0yUTIyLTIxIDAgME0tMiAyUS03IDEwLTE4IDE1TC0xMSAxNkwtMTAgMjBRLTIgMTEgMSAwUTcgMTYgMTMgMjBMMTMgMTRMMjAgMTVROCAxMCAyIDAiLz48Y2lyY2xlIHI9IjQiLz48L2c+CjwvZGVmcz4KPGcgZmlsdGVyPSJ1cmwoI3ApIiBzdHJva2U9IiMzNjI1MWUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjkiPgo8cGF0aCBkPSJNNCAzM1E0MiA2OCA4OCA0N1QxNzggNDdUMjYwIDQ2VDM0NiAzMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmMGNiIiBzdHJva2Utd2lkdGg9IjIuNSIvPgo8cGF0aCBkPSJNNyAzNlE0NiA3MCA4OSA0OVQxNzggNDlUMjYwIDQ4VDM0NCAzNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzczMzJiIiBzdHJva2Utd2lkdGg9IjIuMyIvPgo8ZyBmaWxsPSIjZmZjZjRkIj48Y2lyY2xlIGN4PSIyNyIgY3k9IjUyIiByPSI0Ii8+PGNpcmNsZSBjeD0iMTA2IiBjeT0iNDMiIHI9IjQiLz48Y2lyY2xlIGN4PSIyMTQiIGN5PSI2MCIgcj0iNCIvPjxjaXJjbGUgY3g9IjMxMiIgY3k9IjQ1IiByPSI0Ii8+PC9nPgo8ZyBmaWxsPSIjOTBkM2RhIj48Y2lyY2xlIGN4PSI3NSIgY3k9IjU2IiByPSI0Ii8+PGNpcmNsZSBjeD0iMTQ1IiBjeT0iNDIiIHI9IjQiLz48Y2lyY2xlIGN4PSIyNTIiIGN5PSI1NCIgcj0iNCIvPjwvZz4KPHVzZSBocmVmPSIjc3BhcmsiIHg9Ijg2IiB5PSIyMSIvPjx1c2UgaHJlZj0iI3NwYXJrIiB4PSIyNjQiIHk9IjE5Ii8+PHVzZSBocmVmPSIjc3BhcmsiIHg9IjIyNyIgeT0iMzUiLz48dXNlIGhyZWY9IiNzcGFyayIgeD0iMTUiIHk9IjE4Ii8+Cjx1c2UgaHJlZj0iI2JvdyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDkgNDcpIHJvdGF0ZSgtMTMpIi8+PHVzZSBocmVmPSIjYm93IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOTcgNDEpIHJvdGF0ZSgxMikiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTI1IDQ4KSByb3RhdGUoLTEwKSI+CjxwYXRoIGQ9Ik0tMTItOEwtMTUtMjdRLTMtMzcgMTQtMzJMMTUtOCIgZmlsbD0iI2Q4M2EyYyIvPjxwYXRoIGQ9Ik0tMTQtMjFMLTYtMTdMMS0yNEw4LTE5TDE0LTIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmNlNGIiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNLTIwIDRDLTIxLTIxIDE5LTIzIDIwIDBDMjQgMjktMTggMzEtMjAgNFoiIGZpbGw9IiNmZmYwZDIiLz48cGF0aCBkPSJNLTE5LTEwUS0xNi0xNiAxNy0xNFEyMi0xMiAxOC03TC0xOC00WiIgZmlsbD0iIzhhY2RkYiIvPjx1c2UgaHJlZj0iI2V5ZXMiIHk9IjQiLz4KPC9nPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNzcgNDMpIHJvdGF0ZSg0KSI+CjxwYXRoIGZpbGw9IiNmZmNmNDIiIGQ9Ik0tMTAtMTJRMS01NCAxMC0xM1E1Mi0xOCAyMSA2UTM2IDQ2IDEgMjNRLTM1IDQ2LTIxIDZRLTU1LTE3LTEwLTEyWiIvPgo8dXNlIGhyZWY9IiNleWVzIiB5PSI1Ii8+CjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjMxIDUxKSByb3RhdGUoOSkiPgo8cGF0aCBkPSJNLTYgMTZMLTYgMjVMNiAyNUw2IDE2IiBmaWxsPSIjYjg2MzM1Ii8+PHBhdGggZmlsbD0iIzRiOWE1NCIgZD0iTTAtMzJMLTE3LThMLTExLTlMLTIzIDZMLTE0IDVMLTI2IDIwUS0yIDI1IDI1IDE5TDE0IDRMMjEgNUwxMS05TDE3LTlaIi8+CjxwYXRoIGZpbGw9IiNmZmRjNTIiIGQ9Ik0wLTQxTDMtMzVMMTAtMzRMNS0zMEw2LTI0TDAtMjdMLTYtMjNMLTUtMzBMLTEwLTM0TC0zLTM1WiIvPjx1c2UgaHJlZj0iI2V5ZXMiIHk9IjMiLz48ZyBmaWxsPSIjZjVhYWM1IiBzdHJva2U9Im5vbmUiPjxjaXJjbGUgY3g9Ii0xNCIgY3k9IjE1IiByPSIzIi8+PGNpcmNsZSBjeD0iMTMiIGN5PSIxMyIgcj0iMyIvPjxjaXJjbGUgY3g9Ii0yIiBjeT0iLTEyIiByPSIzIi8+PC9nPgo8L2c+PC9nPjwvc3ZnPgo=") center / contain no-repeat}
+body.player[data-art="yes"]:not(.entry) #app main{order:1;flex:none;margin-top:0;padding-top:7px}
+}
+.player #app .phone .allRanks[open] div{gap:10px}
+.player #app .phone .allRanks[open] div span{overflow-wrap:anywhere;text-align:left}
+body.player #app .phone .stack .ticket .face{line-height:1.35}
+body.player #app .phone .stack .howLine>.howBtn{min-height:40px}
+</style><script>
+document.addEventListener('click',ev=>{const group=document.querySelector('details.myHouse[open]');if(group&&!group.contains(ev.target))group.open=false},true)
+function fitKeyboard(){const field=document.querySelector('#nick:focus');if(!field)return;document.body.classList.add('typing');document.body.style.setProperty('--keyboard',(window.visualViewport?.height||innerHeight)+'px');requestAnimationFrame(()=>field.closest('.pass').scrollIntoView({block:'center'}))}
+window.visualViewport?.addEventListener('resize',fitKeyboard)
+document.addEventListener('focusout',ev=>{if(ev.target.id==='nick')setTimeout(()=>{if(!document.querySelector('#nick:focus'))document.body.classList.remove('typing')},300)})
+document.addEventListener('focusin',ev=>{if(ev.target.id==='nick')fitKeyboard()})
+</script>
 <body><dialog id="souvenir"></dialog><dialog id="how"></dialog><dialog id="secretBox"></dialog><div id="toast" hidden></div><div id="offline">正在连接现场…</div><div id="app"></div><template id="tree"><svg viewBox="0 0 620 350" role="img" aria-label="戴着耳机的圣诞树在黑胶唱片上跳舞" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <path id="spark" d="M0-22Q3-4 17 0Q3 3 0 22Q-3 4-17 0Q-3-3 0-22Z"/>
@@ -555,7 +713,7 @@ function connect(){
  if(packet.err)return notice(packet.err)
  if(packet.view)apply(packet.view)
  if(packet.ack==='reportSecret'){$('#secretBox').close();notice(s.missions?.mine?.done?'已登记完成':'已保存')}
- if(packet.ack==='play'&&[4,5].includes(p))notice(p===4?'投票已保存':'已交卷')
+ if(packet.ack==='play'&&[4,5].includes(p)&&!r.closed)notice(p===4?'投票已保存':'已交卷')
  }catch{}
  })
  setInterval(()=>{if(Date.now()-alive>16000)offline('正在等待主持台，请检查网络或重新扫码');if(stream.connected)send('ping')},7000)
@@ -630,7 +788,7 @@ function apartment(){
 }
 setInterval(()=>{if(host&&s?.building&&p===0&&n>8&&Date.now()-rotated>7500){block=(block+1)%Math.ceil(n/8);rotated=Date.now();render()}},1000)
 function nightLabel(){return n>8?'第 '+(block+1)+' / '+Math.ceil(n/8)+' 栋':'圣诞公寓'}
-const scheme=[navy,'#ad3831','#196343','#22375a','#a73b31','#225b83','#17674d','#24487c','#9d3931','#123c57']
+const scheme=[navy,'#ae2c20','#0a7854','#253356','#bd3023','#ffe7d1','#17674d','#064535','#ba3121','#074833']
 const themes=scheme,titles=['SNOW INN','SECRET MAIL','SIDE A','MIDNIGHT','GIFT SHOP','NOTEBOOK','TEAM TIME','SIDE B','ON STAGE','GOLDEN STAR']
 const ging=(x,y,w,h,c,d)=>A(x,y,B(0,0,w,h,c)+many(Math.floor(w/22),j=>B(j*22,0,10,h,d))+many(Math.floor(h/22),j=>B(0,j*22,w,10,d)))
 function present(f,c,op=false){
@@ -785,7 +943,7 @@ function readGuide(){$('#how').dataset.phase=r.dict?.phase||'';drawGuide();$('#h
 
 let choice={key:'',good:'',bad:''}
 function voting(){
- if(r.closed)return '<b>最佳好礼 · '+e(r.ranks[0])+'</b><b>最佳坏礼 · '+e(r.ranks[1])+'</b>'+(r.gifts?'<div class="ticket">把礼物交给<h2>'+who(r.gifts[me])+'</h2></div>':'')
+ if(r.closed)return (r.unpaired?'<p>你在配对后入场，本轮暂未配对。</p>':'')+'<b>最佳好礼 · '+e(r.ranks[0])+'</b><b>最佳坏礼 · '+e(r.ranks[1])+'</b>'+(r.gifts?'<div class="ticket">把礼物交给<h2>'+who(r.gifts[me])+'</h2></div>':'')
  if(n<2)return '等待其他玩家加入'
  const key=me+'-'+r.round+'-'+s.epoch
  if(choice.key!==key)choice={key,good:String(r.a[me]??''),bad:String(r.b[me]??'')}
@@ -795,15 +953,15 @@ function voting(){
  return field('good','好礼物来自')+field('bad','坏礼物来自')+'<button class="yellow" '+(!valid||same?'disabled':'')+' onclick="voteNow()">'+(same?'已投票 · 可修改':me in r.a?'更新投票':'确认投票')+'</button>'
 }
 function voteNow(){
- if(!choice.good||!choice.bad)return
- if(confirm('好礼物　'+s.people[+choice.good]+'\n坏礼物　'+s.people[+choice.bad]+'\n确认提交？'))submit()
+ if(choice.good===''||choice.bad==='')return
+ submit()
 }
 function sing(){
  if(r.won!=null)return '<div class="prompt">'+(me===r.won?'答对了！ +1':who(r.won)+' 答对了')+'</div>'
  if(r.closed)return '本轮结束，等待下一首'
  if(r.turn===me)return '<div class="prompt">轮到你了，请说出歌名</div>'
- if(r.skipped)return '本轮已作答'
- if(r.position)return '<div class="prompt">排队第 '+r.position+' 位</div>'
+ if(r.skipped)return '本轮已结束排队，请等下一首'
+ if(r.position)return '<div class="prompt">'+(r.position===2?'下一位是你':'前面还有 '+(r.position-1)+' 人')+'</div>'
  if(!r.buzz)return r.turn!=null?who(r.turn)+' 作答中':'等待主持人开放抢答'
  return btn('抢答！','submit()','red giant')
 }
@@ -845,7 +1003,7 @@ function phone(){
 
  if(p===10){
  const g=s.groups?.[me],inGroup=Number.isInteger(g)
- return '<div class="phone"><div class="stack"><b>'+who(me)+' · 已签到</b><div class="mini">'+wrap(A(100,58,friend(inGroup?[0,1,3,6][g%4]:0),1.7),200,116)+'</div><h2>'+(inGroup?groupTitle(g):s.groups?'本轮候补':'随机分组')+'</h2>'+(inGroup?'<p>找到你的队友，一起准备下一环节</p>'+faces(ids().filter(j=>s.groups[j]===g)):'<p>'+(s.groups?'你已签到，本轮暂未入组':'等待主持人公布分组')+'</p>')+'</div></div>'
+ return '<div class="phone"><div class="stack"><b>'+who(me)+' · 已签到</b><div class="mini">'+wrap(A(100,58,friend(inGroup?[0,1,3,6][g%4]:0),1.28),200,116)+'</div><h2>'+(inGroup?groupTitle(g):s.groups?'本轮候补':'随机分组')+'</h2>'+(inGroup?'<p>找到你的队友，一起准备下一环节</p>'+faces(ids().filter(j=>s.groups[j]===g)):'<p>'+(s.groups?'你已签到，本轮暂未入组':'等待主持人公布分组')+'</p>')+'</div></div>'
  }
 
  const content=gamePhone()
@@ -863,14 +1021,14 @@ if(p===5)h=r.closed?'已收卷':('<input id="answer" maxlength="50" placeholder=
 if(p===6)h=s.groups?.[me]===null?'本轮观赛':s.groups?'<div class="ticket"><div class="mini">'+picture(6)+'</div><h2>'+groupTitle(s.groups[me])+'</h2>'+faces(ids().filter(i=>s.groups[i]===s.groups[me]))+'</div>':'<div class="ticket"><div class="mini">'+picture(6)+'</div><h2>你在'+(me%2?'绿':'红')+'队</h2>'+faces(ids().filter(i=>i%2===me%2))+'</div>';
 if(p===8)h=miniShow()+btn('♥ '+(r.a[me]||0),'submit()','red giant')+'点击为 '+e(s.presenter||'歌手')+' 喝彩';
 if(p===9)h='<div class="ticket"><div class="mini">'+picture(9)+'</div>我的总分<div class="giant">'+(s.points[me]||0)+'</div>分</div>';
-return '<div class="phone"><div class="stack"><b>'+who(me)+' · '+(s.points[me]||0)+' 分</b><div><span class="chip">'+nos[p]+' · '+(s.presenter||'圣诞派对')+'</span>'+ (p>0&&p<8&&(![2,7].includes(p)||r.buzz)&&p!==3?' <span class="clock"></span>':'')+'</div><h2>'+names[p]+'</h2><p>'+(p?tips[p]:'你的窗户已点亮，等待主持人开场')+'</p>'+(p&&p!==4&&p!==8&&!h.includes('class="ticket')?miniShow():'')+h+'</div></div>'}
+return '<div class="phone"><div class="stack"><b>'+who(me)+' · '+(s.points[me]||0)+' 分</b><div><span class="chip">'+nos[p]+' · '+(s.presenter||'圣诞派对')+'</span>'+ (p>0&&p<8&&!r.closed&&(![2,7].includes(p)||r.buzz)&&p!==3?' <span class="clock"></span>':'')+'</div><h2>'+names[p]+'</h2><p>'+(p?tips[p]:'你的窗户已点亮，等待主持人开场')+'</p>'+(p&&p!==4&&p!==8&&!h.includes('class="ticket')?miniShow():'')+h+'</div></div>'}
 let prev='';
 function patch(a,b){
  if(a.isEqualNode(b))return;
  if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b.cloneNode(true));return}
  if(a.nodeType===3){a.data=b.data;return}
  if(a.nodeType===1){
- for(const attr of [...a.attributes])if(!b.hasAttribute(attr.name)&&!(attr.name==='open'&&a.tagName==='DIALOG'))a.removeAttribute(attr.name)
+ for(const attr of [...a.attributes])if(!b.hasAttribute(attr.name)&&!(attr.name==='open'&&['DIALOG','DETAILS'].includes(a.tagName)))a.removeAttribute(attr.name)
  for(const attr of b.attributes)if(a.getAttribute(attr.name)!==attr.value)a.setAttribute(attr.name,attr.value)
  }
  while(a.childNodes.length>b.childNodes.length)a.lastChild.remove()
@@ -882,7 +1040,7 @@ function presence(leave){
  if(!stream?.connected)return offline('正在重新连接现场…')
  send(leave?'away':'resume')
 }
-function render(){const last=p;init();if(p!==last)$('#toast').hidden=true;if(p!==9||s.away)$('#souvenir')?.close();if($('#how').open){if(p!==last||s.away||r.dict?.phase==='live'&&$('#how').dataset.phase!=='live')$('#how').close();else drawGuide()}document.body.className=me<0?'player entry':'player';const html='<header><strong>第三届金狗拜大会</strong>'+(me>=0&&!s.away?(s.missions?.until&&p!==1?btn(s.missions.shown?'看揭晓':'隐藏任务','mySecret()','yellow missionKey'):'')+btn('暂时离开','presence(true)','awayLink'):'')+'</header><main>'+player()+'</main>';
+function render(){const last=p;init();const print=document.getElementById('party-print');document.body.dataset.art=[0,1,4,5,8,9,10].includes(p)?"yes":"no";const classic=p===6&&(host||me>=0);if(print.disabled!==classic)print.disabled=classic;document.body.style.setProperty('--wall',['#169568','#b63324','#074633','#253356','#c33223','#ffcd44','#10865e','#075044','#b63324','#075044','#169568'][p]);if(p!==last||[2,7].includes(p)&&r.buzz)$('#toast').hidden=true;if(p!==9||s.away)$('#souvenir')?.close();if($('#how').open){if(p!==last||s.away||r.dict?.phase==='live'&&$('#how').dataset.phase!=='live')$('#how').close();else drawGuide()}document.body.className=me<0?'player entry':'player';const html='<header><strong>第三届金狗拜大会</strong>'+(me>=0&&!s.away?(s.missions?.until&&p!==1?btn(s.missions.shown?'看揭晓':'隐藏任务','mySecret()','yellow missionKey'):'')+btn('暂时离开','presence(true)','awayLink'):'')+'</header><main>'+player()+'</main>';
 const keyView=me<0?"entry":[mode,p,r.round,me,s.epoch,s.away].join(':');
 if(prev!==keyView){
  const rail=$('.rail'),offset=rail?.scrollLeft||0;

@@ -377,8 +377,20 @@ body .bar button#guideToggle.active{background:#143864;color:#fff5e6}
 .personal .mini{width:100%}.personal h2{margin:0;font-size:25px;overflow-wrap:anywhere}
 .teamSeal{font-size:22px;letter-spacing:2px;color:#fff7e6;padding:6px 26px;border-radius:50px;font-weight:bold}
 .tear{border-top:2px dashed #dcceb6;width:100%;padding-top:16px;font-size:15px}.tear .faces{margin-top:10px}
+ .player .phone .stack{gap:clamp(8px,1.55dvh,16px)}.player .phone button{min-height:44px}.player .phone button:disabled{background:#e8e2d7;color:#626052;opacity:1}
+.phone .prompt{padding:16px;border-radius:15px;background:#ffcf55;color:#123867;font-size:22px;font-weight:800}
+.phone .allRanks{max-height:32dvh;overflow:auto}.allRanks div{display:flex;justify-content:space-between;padding:6px 12px}
+.allRanks summary{cursor:pointer;font-weight:bold;padding:10px}
+#souvenir{max-width:min(92vw,400px);text-align:center}#souvenir img{display:block;width:100%;max-height:66dvh;object-fit:contain;-webkit-touch-callout:default;user-select:auto}
+.player .finale .mini svg{max-height:22vh}.player .phone .miniScene{max-height:20vh}
+@media(max-height:640px){.player .phone .miniScene{max-height:14vh}.player .phone .stack{gap:7px}.player .phone h2{font-size:20px}}
+ .player .phone .dictPhone{gap:8px}.player .dictPhone .words{font-size:clamp(18px,3.2dvh,24px);gap:3px}.dictPhone .words div{padding:3px 10px}
+@media(max-height:640px){.player .phone:has(.dictPhone){padding:10px 13px}.player .phone .dictPhone{gap:4px}.player .dictPhone .clock{font-size:26px}.player .dictPhone .words{padding:6px}.player .dictPhone .words div{padding:2px 8px}.player .dictPhone small{font-size:12px}}
+.player .phone .ticket .faces .face,.personal .tear .face{background:#fffcf4;color:#123867}
+.player .phone .giant{min-height:68px}
+#souvenir[open]{animation:none;opacity:1;background:#fff4dc}
 </style>
-<body><dialog id="how"></dialog><dialog id="secretBox"></dialog><div id="toast" hidden></div><div id="offline">正在连接现场…</div><div id="app"></div><template id="tree"><svg viewBox="0 0 620 350" role="img" aria-label="戴着耳机的圣诞树在黑胶唱片上跳舞" xmlns="http://www.w3.org/2000/svg">
+<body><dialog id="souvenir"></dialog><dialog id="how"></dialog><dialog id="secretBox"></dialog><div id="toast" hidden></div><div id="offline">正在连接现场…</div><div id="app"></div><template id="tree"><svg viewBox="0 0 620 350" role="img" aria-label="戴着耳机的圣诞树在黑胶唱片上跳舞" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <path id="spark" d="M0-22Q3-4 17 0Q3 3 0 22Q-3 4-17 0Q-3-3 0-22Z"/>
 <path id="star" d="M0-25 7-8 26-7 12 6 16 25 0 14-17 24-13 5-26-8-7-9Z"/>
@@ -717,7 +729,7 @@ function secretResults(all=false){
 }
 function secretPhone(){
  const phase=secretStatus(),m=s.missions
- return '<div class="phone"><div class="stack"><h2>隐藏任务</h2>'+(phase==='shown'?'<b>任务揭晓</b>'+secretResults(true):'<div class="miniScene" style="background:#ad3831">'+picture(1)+'</div><b>请查看菠萝吹雪的微信私信</b><span>'+due()+'</span>'+(phase==='open'?'<span data-secret-open class="remaining"></span>'+btn(m.mine?.done?'✓ 已完成 · 查看记录':'登记任务 / 确认完成','mySecret()','yellow'):phase==='locked'?'已截止，等待主持人揭晓':'等待主持人设置截止时间'))+'</div></div>'
+ return '<div class="phone"><div class="stack"><h2>隐藏任务</h2>'+(phase==='shown'?'<b>任务揭晓</b>'+secretResults(true):'<div class="miniScene" style="background:#ad3831">'+picture(1)+'</div><b>请查看菠萝吹雪的微信私信</b><span>'+due()+'</span>'+(phase==='open'?'<span data-secret-open class="remaining"></span>'+btn(m.mine?.done?'✓ 已完成 · 查看记录':'登记任务 / 确认完成','mySecret()','yellow'):phase==='locked'?'已截止，等待主持人揭晓':'完成后可在本页登记'))+'</div></div>'
 }
 function mySecret(){
  const box=$('#secretBox')
@@ -737,7 +749,7 @@ function reportSecret(done){send('reportSecret',{done,text:$('#myText').value.tr
 
 function guide(){
  const extra=p===5&&r.dict?.extra
- const song=['先听歌','戴好耳机，听到熟悉的旋律就准备抢答。','点「抢答！」','每轮只能抢一次。看大屏顺序，轮到你再说歌名。','等主持人判定','主持人确认答案并记录得分，切到下一轮后再抢。']
+ const song=['先听歌','戴好耳机，听到熟悉的旋律就准备抢答。','点「抢答！」','主持人开放后每首只能抢一次。看到自己的昵称时说出歌名。','等主持人判定','答对加 1 分，答错由下一位作答。下一首需等主持人再次开放。']
  const steps=[null,
  ['查微信','菠萝吹雪会提前私发任务。读完先保密，别让别人猜到。','悄悄完成','截止前点「我完成了」。可填写任务，也可以留到现场口头揭晓。','等揭晓','到点锁定记录。主持人统一揭晓后，分享你是怎么完成的。'],
  song,
@@ -749,7 +761,7 @@ function guide(){
  ['看队伍','按照手机上的分组站成一排，各队轮流传词。','看口型传词','第一位看题，其余人戴好耳机。依次只靠口型传给下一位，不能比划或写字。','最后一人报答案','最后一位说出猜到的词。答对一题，主持人给本队加 1 分。比较各组总分。'],
  song,
  ['准备听歌','Will 演唱《All I Want for Christmas Is You》。','点爱心','想喝彩时点手机上的爱心，可以连续点。','看大屏','手机显示你的喝彩次数，大屏汇总全场的爱心。'],
- ['核对分数','手机显示个人总分，大屏按个人得分从高到低排列。','有疑问就举手','如有漏记，告诉主持人具体环节，现场核对并调整。','公布结果','最高分获得派对之星。同分时，大屏会标出并列。']
+ ['核对分数','手机显示个人总分，大屏按个人得分从高到低排列。','有疑问就举手','如有漏记，告诉主持人具体环节，现场核对并调整。','公布结果','同分并列。颁奖后可在手机查看完整个人排名，长按保存成绩卡。']
  ][p]
  return [0,2,4].map((k,i)=>'<section><span>0'+(i+1)+'</span><div><strong>'+steps[k]+'</strong><p>'+steps[k+1]+'</p></div></section>').join('')
 }
@@ -771,7 +783,61 @@ function drawGuide(){
 }
 function readGuide(){$('#how').dataset.phase=r.dict?.phase||'';drawGuide();$('#how').showModal()}
 
+let choice={key:'',good:'',bad:''}
+function voting(){
+ if(r.closed)return '<b>最佳好礼 · '+e(r.ranks[0])+'</b><b>最佳坏礼 · '+e(r.ranks[1])+'</b>'+(r.gifts?'<div class="ticket">把礼物交给<h2>'+who(r.gifts[me])+'</h2></div>':'')
+ if(n<2)return '等待其他玩家加入'
+ const key=me+'-'+r.round+'-'+s.epoch
+ if(choice.key!==key)choice={key,good:String(r.a[me]??''),bad:String(r.b[me]??'')}
+ const list=ids().filter(i=>i!==me)
+ const field=(id,label)=>'<label>'+label+'<select id="'+id+'" onchange="choice[this.id]=this.value;render()"><option value="" '+(choice[id]===''?'selected':'')+'>请选择礼物主人</option>'+list.map(i=>'<option value="'+i+'" '+(String(i)===choice[id]?'selected':'')+'>'+who(i)+'</option>').join('')+'</select></label>'
+ const valid=choice.good!==''&&choice.bad!=='',same=valid&&+choice.good===r.a[me]&&+choice.bad===r.b[me]
+ return field('good','好礼物来自')+field('bad','坏礼物来自')+'<button class="yellow" '+(!valid||same?'disabled':'')+' onclick="voteNow()">'+(same?'已投票 · 可修改':me in r.a?'更新投票':'确认投票')+'</button>'
+}
+function voteNow(){
+ if(!choice.good||!choice.bad)return
+ if(confirm('好礼物　'+s.people[+choice.good]+'\n坏礼物　'+s.people[+choice.bad]+'\n确认提交？'))submit()
+}
+function sing(){
+ if(r.won!=null)return '<div class="prompt">'+(me===r.won?'答对了！ +1':who(r.won)+' 答对了')+'</div>'
+ if(r.closed)return '本轮结束，等待下一首'
+ if(r.turn===me)return '<div class="prompt">轮到你了，请说出歌名</div>'
+ if(r.skipped)return '本轮已作答'
+ if(r.position)return '<div class="prompt">排队第 '+r.position+' 位</div>'
+ if(!r.buzz)return r.turn!=null?who(r.turn)+' 作答中':'等待主持人开放抢答'
+ return btn('抢答！','submit()','red giant')
+}
+function rankOf(i){return 1+ids().filter(j=>(s.points[j]||0)>(s.points[i]||0)).length}
+function moment(){
+ if(!r.special)return '<div class="phone finale"><div class="stack"><b>'+who(me)+'</b><div class="mini">'+picture(9)+'</div><h2>正在揭晓 · '+['团队奖','个人第三名','个人第二名','个人冠军'][r.prize]+'</h2><p>请看大屏，个人奖揭晓后可保存成绩卡。</p></div></div>'
+
+ const group=Number.isInteger(s.groups?.[me])
+ const awards=['猜歌达人','喝彩之星','人气好礼'].filter((_,i)=>r.special[i].includes(me))
+ const label=group?house(me)+' · 全组 '+s.groupPoints[s.groups[me]]+' 分':'圣诞派对'
+ return '<div class="phone finale"><div class="stack"><b>'+who(me)+' · '+label+'</b><div class="mini">'+picture(9)+'</div><h2>个人第 '+rankOf(me)+' 名　'+(s.points[me]||0)+' 分</h2>'+ (awards.length?'<b>'+awards.join(' · ')+'</b>':'')+btn('保存我的成绩卡','saveMoment()','yellow')+'<details class="allRanks"><summary>全场个人排名 · '+n+' 人</summary>'+ids().sort((i,j)=>rankOf(i)-rankOf(j)).map(i=>'<div><span>'+rankOf(i)+'　'+who(i)+'</span><b>'+(s.points[i]||0)+' 分</b></div>').join('')+'</details></div></div>'
+}
+async function saveMoment(){
+ const canvas=document.createElement('canvas');canvas.width=900;canvas.height=1250
+ const ctx=canvas.getContext('2d'),cream='#fff1d6',yellow='#ffcf52',navy='#13375e'
+ function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+ function text(v,y,size,c){ctx.fillStyle=c;ctx.textAlign='center';ctx.font='bold '+size+'px sans-serif';ctx.fillText(v,450,y,780)}
+ rect(0,0,900,1250,navy)
+ for(let i=0;i<30;i++)for(let j of [0,1,48,49])rect(i*30,j*25,30,25,(i+j)%2?'#ab392e':'#137754')
+ text('第三届金狗拜大会',157,54,cream);text('12.25   ✷   SHANGHAI',219,30,yellow)
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200" width="360" height="360">'+friend(me)+'</svg>'
+ const avatar=new Image();avatar.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+ try{await avatar.decode();ctx.drawImage(avatar,270,235,360,360)}catch{text('✷',470,130,yellow)}
+ text(s.people[me],640,76,cream);text(s.groups?house(me):'圣诞派对',714,42,yellow)
+ rect(70,770,760,225,cream);text('个人第 '+rankOf(me)+' 名　'+(s.points[me]||0)+' 分',875,57,navy)
+ text(Number.isInteger(s.groups?.[me])?'全组 '+s.groupPoints[s.groups[me]]+' 分':'圣诞公寓 · '+aptNo(me)+' 室',950,38,navy)
+ text('MERRY CHRISTMAS',1122,50,yellow)
+ const dialog=$('#souvenir')
+ dialog.innerHTML='<img alt="个人成绩卡" src="'+canvas.toDataURL()+'"><p>长按图片保存到相册</p>'+btn('关闭',"document.getElementById('souvenir').close()",'dark')
+ dialog.showModal()
+}
 function phone(){
+ if(p===9)return moment()
+
  if((!p||p===10)&&s.groups){
  const g=s.groups[me],active=Number.isInteger(g)
  return '<section class="personal ticket home"><div class="ticketLine">我的签到卡 <span>✓ 已签到</span></div><div class="mini">'+wrap(A(100,58,windowArt(me,true),1.13),200,116)+'</div><h2>'+who(me)+'</h2><div class="teamSeal" style="background:'+tint(me)+'">'+house(me)+'</div><small>圣诞公寓 · '+aptNo(me)+' 室</small><div class="tear">'+(active?'<strong>我的队友</strong>'+(ids().some(i=>i!==me&&s.groups[i]===g)?faces(ids().filter(i=>i!==me&&s.groups[i]===g)):'<p>本组只有你一人</p>'):'本轮候补 · 等待主持人安排')+'</div></section>'
@@ -786,18 +852,18 @@ function phone(){
  const note=s.groups?.[me]===null?'<div class="myHouse">已签到 · 本轮候补</div>':s.groups?'<details class="myHouse"><summary>'+groupTitle(s.groups[me])+'　·　全组 '+s.groupPoints[s.groups[me]]+' 分</summary>'+faces(ids().filter(i=>s.groups[i]===s.groups[me]))+'</details>':''
 
  if(!p)return note+content
- return note+content.replace(/(<div class="stack(?: dictPhone)?">)(<(b|h2)>.*?<\/\3>)/,'$1<div class="howLine">$2'+btn('玩法说明','readGuide()','howBtn')+'</div>')
+ return (p===5&&r.dict?.phase==='live'?'':note)+content.replace(/(<div class="stack(?: dictPhone)?">)(<(b|h2)>.*?<\/\3>)/,'$1<div class="howLine">$2'+btn('玩法说明','readGuide()','howBtn')+'</div>')
 }
 function gamePhone(){if(p===1)return secretPhone();if(p===5)return dictPhone();let h='',done=me in r.a;
 if(!p)h='<div class="ticket home"><div class="mini">'+wrap(A(100,58,windowArt(me),1.14),200,116) +'</div><b>'+who(me)+'，圣诞快乐！</b>圣诞公寓 · '+aptNo(me)+' 室<br>已签到 · '+n+' 人在场</div>';
 if(p===3)h=r.playing===false?'本轮观赛 · 请保持身份和暗号保密':r.cards?.[me]?'<div class="ticket '+(p===3?'mystery':'sealed')+'">'+(openCard?'<h2>'+e(r.cards[me])+'</h2>':'<div class="mini">'+picture(p,false)+'</div>')+btn(openCard?'收起卡片':'翻开我的卡片','flip()','dark')+'</div>':'等待主持人发牌';
-if(p===2||p===7)h=done?'抢答顺序 · 第 '+r.position+' 位':r.closed?'本轮结束':btn('抢答！','submit()','red giant');
-if(p===4){let a=ids().filter(i=>i!==me);h=n<2?'等待其他玩家加入':r.closed?'投票结束':('<label>好礼物来自<select id="good">'+options(a,r.a[me])+'</select></label><label>坏礼物来自<select id="bad">'+options(a,r.b[me])+'</select></label>'+btn(done?'已投票 · 修改选择':'确认投票','submit()','yellow'));if(r.closed)h='<b>最佳好礼 · '+e(r.ranks[0])+'</b><b>最佳坏礼 · '+e(r.ranks[1])+'</b>';if(r.gifts)h+='<div class="ticket">把礼物交给<h2>'+who(r.gifts[me])+'</h2></div>'}
+if(p===2||p===7)h=sing()
+if(p===4)h=voting()
 if(p===5)h=r.closed?'已收卷':('<input id="answer" maxlength="50" placeholder="写下听到的内容" value="'+e(r.a[me])+'">'+btn(done?'已提交 · 更新答案':'交卷','submit()','yellow'));
-if(p===6)h=s.groups?.[me]===null?'本轮观赛':s.groups?'<div class="ticket"><div class="mini">'+picture(6)+'</div><h2>'+groupTitle(s.groups[me])+'</h2>'+faces(ids().filter(i=>s.groups[i]===s.groups[me]))+'<span class="clock"></span></div>':'<div class="ticket"><div class="mini">'+picture(6)+'</div><h2>你在'+(me%2?'绿':'红')+'队</h2>'+faces(ids().filter(i=>i%2===me%2))+'<span class="clock"></span></div>';
-if(p===8)h=btn('♥ '+(r.a[me]||0),'submit()','red giant')+'点击为 '+e(s.presenter||'歌手')+' 喝彩';
+if(p===6)h=s.groups?.[me]===null?'本轮观赛':s.groups?'<div class="ticket"><div class="mini">'+picture(6)+'</div><h2>'+groupTitle(s.groups[me])+'</h2>'+faces(ids().filter(i=>s.groups[i]===s.groups[me]))+'</div>':'<div class="ticket"><div class="mini">'+picture(6)+'</div><h2>你在'+(me%2?'绿':'红')+'队</h2>'+faces(ids().filter(i=>i%2===me%2))+'</div>';
+if(p===8)h=miniShow()+btn('♥ '+(r.a[me]||0),'submit()','red giant')+'点击为 '+e(s.presenter||'歌手')+' 喝彩';
 if(p===9)h='<div class="ticket"><div class="mini">'+picture(9)+'</div>我的总分<div class="giant">'+(s.points[me]||0)+'</div>分</div>';
-return '<div class="phone"><div class="stack"><b>'+who(me)+' · '+(s.points[me]||0)+' 分</b><div><span class="chip">'+nos[p]+' · '+(s.presenter||'圣诞派对')+'</span>'+ (p>0&&p<8?' <span class="clock"></span>':'')+'</div><h2>'+names[p]+'</h2><p>'+(p?tips[p]:'你的窗户已点亮，等待主持人开场')+'</p>'+(p&&!h.includes('class="ticket')?miniShow():'')+h+'</div></div>'}
+return '<div class="phone"><div class="stack"><b>'+who(me)+' · '+(s.points[me]||0)+' 分</b><div><span class="chip">'+nos[p]+' · '+(s.presenter||'圣诞派对')+'</span>'+ (p>0&&p<8&&(![2,7].includes(p)||r.buzz)&&p!==3?' <span class="clock"></span>':'')+'</div><h2>'+names[p]+'</h2><p>'+(p?tips[p]:'你的窗户已点亮，等待主持人开场')+'</p>'+(p&&p!==4&&p!==8&&!h.includes('class="ticket')?miniShow():'')+h+'</div></div>'}
 let prev='';
 function patch(a,b){
  if(a.isEqualNode(b))return;
@@ -809,14 +875,14 @@ function patch(a,b){
  }
  while(a.childNodes.length>b.childNodes.length)a.lastChild.remove()
  ;[...b.childNodes].forEach((node,i)=>a.childNodes[i]?patch(a.childNodes[i],node):a.append(node.cloneNode(true)))
- if(a.tagName==='SELECT'&&a.hasAttribute('aria-label'))a.selectedIndex=b.selectedIndex
+ if(a.tagName==='SELECT'&&(a.hasAttribute('aria-label')||a.id==='good'||a.id==='bad'))a.selectedIndex=b.selectedIndex
 }
 document.addEventListener('keydown',ev=>{if(ev.isComposing||ev.key!=='Enter')return;if(ev.target.id==='nick')join();if(ev.target.id==='answer')submit()});
 function presence(leave){
  if(!stream?.connected)return offline('正在重新连接现场…')
  send(leave?'away':'resume')
 }
-function render(){const last=p;init();if($('#how').open){if(p!==last||s.away||r.dict?.phase==='live'&&$('#how').dataset.phase!=='live')$('#how').close();else drawGuide()}document.body.className=me<0?'player entry':'player';const html='<header><strong>第三届金狗拜大会</strong>'+(me>=0&&!s.away?(s.missions?.until&&p!==1?btn(s.missions.shown?'看揭晓':'隐藏任务','mySecret()','yellow missionKey'):'')+btn('暂时离开','presence(true)','awayLink'):'')+'</header><main>'+player()+'</main>';
+function render(){const last=p;init();if(p!==last)$('#toast').hidden=true;if(p!==9||s.away)$('#souvenir')?.close();if($('#how').open){if(p!==last||s.away||r.dict?.phase==='live'&&$('#how').dataset.phase!=='live')$('#how').close();else drawGuide()}document.body.className=me<0?'player entry':'player';const html='<header><strong>第三届金狗拜大会</strong>'+(me>=0&&!s.away?(s.missions?.until&&p!==1?btn(s.missions.shown?'看揭晓':'隐藏任务','mySecret()','yellow missionKey'):'')+btn('暂时离开','presence(true)','awayLink'):'')+'</header><main>'+player()+'</main>';
 const keyView=me<0?"entry":[mode,p,r.round,me,s.epoch,s.away].join(':');
 if(prev!==keyView){
  const rail=$('.rail'),offset=rail?.scrollLeft||0;

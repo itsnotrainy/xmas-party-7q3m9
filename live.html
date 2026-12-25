@@ -946,7 +946,7 @@ function readGuide(){$('#how').dataset.phase=r.dict?.phase||'';drawGuide();$('#h
 
 let choice={key:'',good:'',bad:''}
 function voting(){
- if(r.closed)return (r.unpaired?'<p>你在配对后入场，本轮暂未配对。</p>':'')+'<b>最佳好礼 · '+e(r.ranks[0])+'</b><b>最佳坏礼 · '+e(r.ranks[1])+'</b>'+(r.gifts?'<div class="ticket">把礼物交给<h2>'+who(r.gifts[me])+'</h2></div>':'')
+ if(r.closed)return (r.unpaired?'<p>你在配对后入场，本轮暂未配对。</p>':'')+'<b>最善良的礼物 · '+e(r.ranks[0])+'</b><b>最恶毒的礼物 · '+e(r.ranks[1])+'</b>'+(r.gifts?'<div class="ticket">把礼物交给<h2>'+who(r.gifts[me])+'</h2></div>':'')
  if(n<2)return '等待其他玩家加入'
  const key=me+'-'+r.round+'-'+s.epoch
  if(choice.key!==key)choice={key,reason:r.reason||'',good:String(r.a[me]??''),bad:String(r.b[me]??'')}
